@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lean Accounting – Capacity to Cash | Kaizen Academy Toolkit</title>
+<meta name="description" content="Quantify the financial impact of freed capacity under the three alternatives from Practical Lean Accounting." />
+<link rel="icon" href="http://practitioner.kaizenacademy.education/Tcia.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --yellow:#ffd559; --yellow-dark:#e6be3e; --yellow-soft:rgba(255,213,89,0.08); --yellow-border:rgba(255,213,89,0.25);
+  --black:#0d0d0d; --dark:#1a1a1a; --mid:#2e2e2e; --charcoal:#36414D; --grey:#8a8a8a; --grey-light:#c4c4c4;
+  --light:#f5f5f0; --light-2:#ebebe5; --cream:#faf9f4; --white:#ffffff; --border:#e5e5e0;
+  --shadow-sm:0 1px 3px rgba(13,13,13,0.08); --shadow-md:0 6px 20px rgba(13,13,13,0.12); --shadow-lg:0 20px 50px rgba(13,13,13,0.18);
+  --font-d:'Syne',sans-serif; --font-b:'DM Sans',sans-serif;
+  --trans:0.25s cubic-bezier(0.4,0,0.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-b);background:var(--light);color:var(--charcoal);line-height:1.6;text-wrap:pretty;min-height:100vh;display:flex;flex-direction:column;}
+h1,h2,h3,h4{font-family:var(--font-d);color:var(--black);letter-spacing:-0.02em;}
+a{color:inherit;}
+.container{max-width:1200px;margin:0 auto;padding:0 2rem;}
+.section{padding:6rem 0;}
+.section--tight{padding:4rem 0;}
+.section--white{background:var(--white);}
+.section--cream{background:var(--cream);}
+.section--dark{background:var(--black);}
+.section--light{background:var(--light);}
+svg.icon{display:block;flex-shrink:0;}
+.eyebrow{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.18em;border-radius:999px;padding:0.4rem 0.9rem;}
+.eyebrow--dark{color:var(--yellow);border:1px solid rgba(255,213,89,0.4);}
+.eyebrow--light{color:var(--charcoal);border:1px solid var(--border);}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-d);font-weight:700;font-size:0.95rem;text-decoration:none;border-radius:8px;padding:0.9rem 1.6rem;min-height:44px;border:2px solid transparent;transition:transform var(--trans),box-shadow var(--trans);cursor:pointer;}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.btn--primary{background:var(--yellow);color:var(--black);}
+.btn--dark{background:var(--black);color:var(--yellow);}
+.btn--outline{background:transparent;color:var(--black);border-color:var(--border);}
+.btn--outline-light{background:transparent;color:var(--white);border-color:rgba(255,255,255,0.3);}
+.btn--sm{padding:0.55rem 1.1rem;font-size:0.82rem;min-height:36px;}
+
+/* ── HEADER ─────────────────────────── */
+.ka-header{position:sticky;top:0;z-index:100;background:var(--black);border-bottom:2px solid var(--yellow);}
+.ka-header__bar{max-width:1200px;margin:0 auto;padding:0 2rem;height:70px;display:flex;align-items:center;justify-content:space-between;gap:2rem;}
+.ka-logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;flex-shrink:0;}
+.ka-logo img{width:42px;height:42px;border-radius:50%;border:2px solid var(--yellow);object-fit:cover;}
+.ka-logo__text{display:flex;flex-direction:column;line-height:1;}
+.ka-logo__name{font-family:var(--font-d);font-weight:800;font-size:1.05rem;color:var(--white);letter-spacing:-0.02em;}
+.ka-logo__name span{color:var(--yellow);}
+.ka-logo__tagline{font-size:0.62rem;font-weight:300;color:var(--grey);letter-spacing:0.12em;text-transform:uppercase;margin-top:2px;font-family:var(--font-b);}
+.ka-header__cta{display:inline-flex;align-items:center;gap:0.4rem;background:var(--yellow);color:var(--black);font-family:var(--font-d);font-size:0.82rem;font-weight:700;letter-spacing:0.02em;text-decoration:none;padding:0.55rem 1.2rem;border-radius:6px;border:2px solid var(--yellow);transition:background var(--trans),color var(--trans);flex-shrink:0;white-space:nowrap;}
+.ka-header__cta:hover{background:transparent;color:var(--yellow);}
+
+/* ── HERO ───────────────────────────── */
+.hero{padding:4.5rem 0 4rem;background:var(--black);position:relative;overflow:hidden;}
+.hero__inner{max-width:760px;}
+.hero h1{font-size:clamp(2.25rem,4.5vw,3.4rem);font-weight:800;color:var(--white);line-height:1.12;margin:1.1rem 0 1.2rem;}
+.hero h1 em{font-style:normal;color:var(--yellow);}
+.hero p.lead{font-size:clamp(1rem,1.4vw,1.15rem);color:var(--grey-light);max-width:56ch;margin-bottom:1.8rem;}
+.hero__actions{display:flex;gap:0.9rem;flex-wrap:wrap;}
+.hero__quote{margin-top:2.6rem;border-left:3px solid var(--yellow);padding:0.9rem 1.3rem;background:rgba(255,213,89,0.06);border-radius:0 8px 8px 0;max-width:640px;}
+.hero__quote p{font-size:0.92rem;color:var(--grey-light);font-style:italic;line-height:1.6;}
+.hero__quote cite{display:block;margin-top:0.5rem;font-style:normal;font-size:0.72rem;color:var(--grey);text-transform:uppercase;letter-spacing:0.08em;}
+
+/* ── CALCULATOR LAYOUT ──────────────── */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.75rem;box-shadow:var(--shadow-sm);}
+.card + .card{margin-top:1.5rem;}
+.card-title{font-family:var(--font-d);font-size:1.05rem;font-weight:700;color:var(--black);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;}
+.input-group{margin-bottom:1.25rem;}
+.input-group:last-child{margin-bottom:0;}
+.input-group label{display:block;font-size:0.82rem;font-weight:700;color:var(--black);margin-bottom:0.45rem;}
+.input-group .hint{display:block;font-size:0.72rem;font-weight:400;color:var(--grey);margin-top:0.3rem;line-height:1.5;}
+.input-group input[type=number]{width:100%;font-family:var(--font-b);font-size:0.95rem;padding:0.7rem 0.9rem;border:1px solid var(--border);border-radius:6px;background:var(--light);color:var(--black);}
+.input-group input[type=number]:focus{outline:2px solid var(--yellow);outline-offset:1px;border-color:var(--yellow-dark);}
+.slider-group label{display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;color:var(--black);margin-bottom:0.6rem;}
+.slider-group label span{color:var(--yellow-dark);font-family:var(--font-d);font-weight:800;}
+input[type=range]{width:100%;accent-color:#e6be3e;height:6px;}
+
+.scenario-card{border:1.5px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin-bottom:0.7rem;cursor:pointer;transition:border-color var(--trans),background var(--trans);}
+.scenario-card:last-child{margin-bottom:0;}
+.scenario-card:hover{border-color:var(--yellow-dark);}
+.scenario-card.selected{border-color:var(--yellow-dark);background:var(--yellow-soft);}
+.scenario-card__title{display:flex;align-items:center;gap:0.6rem;font-family:var(--font-d);font-weight:700;font-size:0.92rem;color:var(--black);margin-bottom:0.35rem;}
+.sc-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--light-2);color:var(--charcoal);font-size:0.75rem;font-weight:800;flex-shrink:0;}
+.scenario-card.selected .sc-num{background:var(--yellow);color:var(--black);}
+.scenario-card__desc{font-size:0.78rem;color:var(--grey);line-height:1.55;}
+
+/* ── RESULTS PANEL ──────────────────── */
+.result-hero{background:var(--black);border-radius:12px;padding:1.6rem 1.75rem;color:var(--white);margin-bottom:1.25rem;}
+.result-hero__label{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--yellow);margin-bottom:0.5rem;}
+.result-hero__value{font-family:var(--font-d);font-size:2.4rem;font-weight:800;letter-spacing:-0.02em;line-height:1;}
+.result-hero__sub{font-size:0.85rem;color:var(--grey-light);margin-top:0.6rem;line-height:1.55;}
+
+.cap-viz{margin-bottom:1.5rem;}
+.cap-viz-label{display:flex;justify-content:space-between;font-size:0.75rem;font-weight:700;color:var(--charcoal);margin-bottom:0.4rem;}
+.cap-bar{display:flex;height:34px;border-radius:6px;overflow:hidden;border:1px solid var(--border);}
+.cap-seg{display:flex;align-items:center;justify-content:center;font-size:0.68rem;font-weight:700;color:var(--white);transition:width var(--trans);white-space:nowrap;overflow:hidden;}
+.cap-seg--used{background:var(--charcoal);}
+.cap-seg--freed{background:var(--yellow-dark);color:var(--black);}
+.cap-legend{display:flex;gap:1.4rem;margin-top:0.65rem;}
+.cap-legend span{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.75rem;color:var(--grey);}
+.cap-legend i{width:10px;height:10px;border-radius:2px;display:inline-block;}
+
+.result-rows{border-top:1px solid var(--border);padding-top:1rem;}
+.result-row{display:flex;justify-content:space-between;align-items:baseline;padding:0.55rem 0;border-bottom:1px solid var(--border);}
+.result-row:last-child{border-bottom:none;}
+.result-row .rr-label{font-size:0.85rem;color:var(--grey);}
+.result-row .rr-value{font-family:var(--font-d);font-weight:800;font-size:1.05rem;color:var(--black);}
+
+.formula-box{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:0.9rem 1.05rem;margin-top:1.25rem;}
+.formula-box__label{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--grey);margin-bottom:0.4rem;}
+.formula-box code{font-family:'DM Mono',monospace;font-size:0.82rem;color:var(--charcoal);line-height:1.7;}
+
+.insight{background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.3rem;margin-top:1.25rem;}
+.insight-header{display:flex;align-items:center;gap:0.5rem;font-family:var(--font-d);font-weight:700;font-size:0.88rem;color:var(--black);margin-bottom:0.5rem;}
+.insight p{font-size:0.85rem;color:var(--charcoal);line-height:1.6;}
+.insight cite{display:block;font-style:normal;font-size:0.7rem;color:var(--grey);margin-top:0.5rem;letter-spacing:0.02em;}
+
+.source-note{display:flex;align-items:center;gap:0.4rem;font-size:0.72rem;color:var(--grey);margin-top:0.5rem;}
+
+/* ── KEY INSIGHT BANNER ─────────────── */
+.banner{background:var(--yellow);border-radius:12px;padding:2.4rem 2.4rem;text-align:center;}
+.banner h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;margin-bottom:0.8rem;}
+.banner p{max-width:64ch;margin:0 auto 1rem;color:var(--charcoal);font-size:0.98rem;}
+.banner cite{display:block;font-style:normal;font-size:0.75rem;color:rgba(13,13,13,0.6);margin-bottom:1.4rem;}
+
+/* ── EDU STRIP ───────────────────────── */
+.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
+.edu-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:1.5rem;}
+.edu-card .num{width:32px;height:32px;border-radius:50%;background:var(--black);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;font-size:0.9rem;margin-bottom:0.9rem;}
+.edu-card h3{font-size:1rem;font-weight:700;margin-bottom:0.5rem;}
+.edu-card p{font-size:0.85rem;color:var(--grey);line-height:1.6;}
+
+/* ── BMA SECTION ─────────────────────── */
+.bma-strip{background:var(--dark);border:1px solid var(--mid);border-radius:10px;padding:1.1rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;margin-top:2.5rem;}
+.bma-strip__text{display:flex;align-items:center;gap:0.8rem;}
+.bma-strip__text strong{display:block;color:var(--white);font-family:var(--font-d);font-weight:700;font-size:0.92rem;}
+.bma-strip__text span{display:block;color:var(--grey);font-size:0.78rem;margin-top:2px;}
+
+/* ── ONBOARDING MODAL ────────────────── */
+.ob-overlay{position:fixed;inset:0;background:rgba(13,13,13,0.72);z-index:1000;display:none;align-items:center;justify-content:center;padding:1.5rem;}
+.ob-overlay.open{display:flex;}
+.ob-modal{background:var(--white);border-radius:14px;max-width:560px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:var(--shadow-lg);}
+.ob-modal__head{padding:1.75rem 1.75rem 0;}
+.ob-dots{display:flex;gap:6px;margin-bottom:1.1rem;}
+.ob-dot{width:26px;height:4px;border-radius:2px;background:var(--border);cursor:pointer;transition:background var(--trans);}
+.ob-dot.active{background:var(--yellow-dark);}
+.ob-modal__body{padding:0 1.75rem 1.75rem;}
+.ob-step{display:none;}
+.ob-step.active{display:block;}
+.ob-step h3{font-size:1.35rem;font-weight:800;margin-bottom:0.8rem;line-height:1.25;}
+.ob-step p{font-size:0.92rem;color:var(--charcoal);line-height:1.65;margin-bottom:0.8rem;}
+.ob-step .ob-eg{background:var(--cream);border-left:3px solid var(--yellow);border-radius:0 8px 8px 0;padding:0.85rem 1.1rem;font-size:0.84rem;color:var(--charcoal);margin-top:0.6rem;}
+.ob-modal__foot{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.75rem 1.6rem;border-top:1px solid var(--border);}
+.ob-skip{font-size:0.8rem;color:var(--grey);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:var(--font-b);}
+.ob-nav{display:flex;gap:0.6rem;}
+.ob-reopen{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--black);color:var(--yellow);border:1px solid var(--mid);border-radius:999px;padding:0.7rem 1.1rem;font-family:var(--font-d);font-size:0.8rem;font-weight:700;display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;box-shadow:var(--shadow-md);z-index:90;}
+
+/* ── FOOTER ──────────────────────────── */
+.ka-footer{background:var(--black);border-top:3px solid var(--yellow);color:var(--grey-light);}
+.ka-footer__top{max-width:1200px;margin:0 auto;padding:3.5rem 2rem 2.5rem;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:3rem;}
+.ka-footer__logo{display:flex;align-items:center;gap:0.65rem;text-decoration:none;margin-bottom:1rem;}
+.ka-footer__logo img{width:38px;height:38px;border-radius:50%;border:2px solid var(--yellow);}
+.ka-footer__logo-name{font-family:var(--font-d);font-weight:800;color:var(--white);font-size:1rem;}
+.ka-footer__logo-name span{color:var(--yellow);}
+.ka-footer__desc{font-size:0.85rem;color:var(--grey);line-height:1.6;max-width:34ch;}
+.ka-footer__cert{display:inline-flex;align-items:center;gap:0.5rem;background:var(--yellow-soft);border:1px solid var(--yellow-border);border-radius:8px;padding:0.6rem 0.9rem;margin-top:1.5rem;font-size:0.75rem;color:var(--grey-light);}
+.ka-footer__cert strong{color:var(--yellow);font-weight:600;}
+.ka-footer__col h4{font-family:var(--font-d);font-size:0.82rem;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1rem;}
+.ka-footer__col ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem;}
+.ka-footer__col ul li a{font-size:0.84rem;color:var(--grey);text-decoration:none;transition:color var(--trans);}
+.ka-footer__col ul li a:hover{color:var(--white);}
+.ka-footer__bottom{max-width:1200px;margin:0 auto;padding:1.2rem 2rem;border-top:1px solid var(--mid);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.ka-footer__copy{font-size:0.78rem;color:var(--grey);}
+.ka-footer__copy a{color:var(--yellow);text-decoration:none;}
+
+@media (max-width:900px){
+  .calc-grid{grid-template-columns:1fr;}
+  .edu-grid{grid-template-columns:1fr;}
+  .ka-footer__top{grid-template-columns:1fr 1fr;gap:2rem;}
+}
+@media (max-width:680px){
+  .section{padding:3.5rem 0;}
+  .ka-header__cta{display:none;}
+  .ka-footer__top{grid-template-columns:1fr;}
+  .banner{padding:2rem 1.4rem;}
+}
+</style>
+<script>document.documentElement.classList.add('auth-loading');</script>
+<style>.auth-loading body { visibility: hidden; }</style>
+<link rel="stylesheet" href="../shared/auth-header.css">
+</head>
+<body>
+
+<!-- ═══════ HEADER ═══════ -->
+<header class="ka-header">
+  <div class="ka-header__bar">
+    <a href="http://toolkit.kaizenacademy.education/" class="ka-logo">
+      <img src="https://firebasestorage.googleapis.com/v0/b/image-upload-ka.firebasestorage.app/o/Default%2Flogo_round.png?alt=media&token=5da7babb-b626-4f31-83b6-2075fa0be3bf" alt="Kaizen Academy Logo" />
+      <div class="ka-logo__text">
+        <span class="ka-logo__name">Kaizen <span>Academy</span></span>
+        <span class="ka-logo__tagline">Lean Accounting — Capacity to Cash</span>
+      </div>
+    </a>
+    <div data-auth-header style="margin-left:auto;"></div>
+    <a href="https://maskell.com/certification-program/" target="_blank" rel="noopener" class="ka-header__cta">BMA Certification ↗</a>
+  </div>
+</header>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="eyebrow eyebrow--dark">
+      <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5V4.5a2 2 0 0 1 2-2h9l5 5v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M15 2.5V7a2 2 0 0 0 2 2h4.5"/></svg>
+      Practical Lean Accounting
+    </div>
+    <h1>Freed capacity doesn't create cash <em>by itself.</em> A decision does.</h1>
+    <p class="lead">Every kaizen event frees up people, machines and time — but Maskell and Baggaley are blunt about what happens next: if nobody decides what to do with it, the financial result is disappointing. This calculator quantifies all three alternatives the book lays out, in your own numbers.</p>
+    <div class="hero__actions">
+      <a href="#calculator" class="btn btn--primary">Start Calculating →</a>
+      <button class="btn btn--outline-light" onclick="openOB()">How This Works</button>
+    </div>
+    <div class="hero__quote">
+      <p>"Lean forces a basic question of how much capacity in terms of available people and machines the company needs to achieve its goals."</p>
+      <cite>Practical Lean Accounting, Maskell &amp; Baggaley — Ch.4, p.77–84, "Managing Capacity"</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CALCULATOR ═══════ -->
+<section class="section section--light" id="calculator">
+  <div class="container">
+    <div class="eyebrow eyebrow--light">Interactive Calculator</div>
+    <h2 style="font-size:clamp(1.8rem,3.2vw,2.4rem);margin:0.9rem 0 0.6rem;">Where should freed capacity go?</h2>
+    <p style="max-width:60ch;color:var(--charcoal);font-size:0.98rem;margin-bottom:2.5rem;">Enter your value stream numbers, set how much capacity kaizen has freed up, then compare the three alternatives the book lays out. The numbers below are realistic starting defaults — replace them with your own.</p>
+
+    <div class="calc-grid">
+      <!-- LEFT: INPUTS -->
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
+            Value Stream Inputs
+          </div>
+          <div class="input-group">
+            <label for="total-cost">Total Monthly Value Stream Cost ($)</label>
+            <input type="number" id="total-cost" value="702026" oninput="calc()" />
+            <span class="hint">All direct value stream costs — people, machines, materials, outside processes. From your value stream costing, or use a reasonable estimate.</span>
+          </div>
+          <div class="input-group">
+            <label for="revenue">Monthly Value Stream Revenue ($)</label>
+            <input type="number" id="revenue" value="1840000" oninput="calc()" />
+          </div>
+          <div class="slider-group">
+            <label for="freed-pct">Freed Capacity (% of total, from waste eliminated) <span id="freed-lbl">25%</span></label>
+            <input type="range" min="1" max="60" value="25" id="freed-pct" oninput="calc()" />
+            <span class="hint">The share of people/machine time no longer needed once the kaizen improvement is in place — visualised below.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+            Choose Your Alternative
+          </div>
+
+          <div class="scenario-card selected" id="sc-eliminate" onclick="selectScenario('eliminate')">
+            <div class="scenario-card__title"><span class="sc-num">1</span>Eliminate the freed resources</div>
+            <div class="scenario-card__desc">Remove the freed capacity from the cost base entirely — headcount redeployed or reduced, leases ended, equipment sold. A direct, immediate cost saving.</div>
+          </div>
+          <div class="scenario-card" id="sc-grow" onclick="selectScenario('grow')">
+            <div class="scenario-card__title"><span class="sc-num">2</span>Grow sales into the freed capacity</div>
+            <div class="scenario-card__desc">Take on more volume without adding fixed cost. The freed capacity becomes revenue growth at a high effective margin, since the fixed base doesn't move.</div>
+          </div>
+          <div class="scenario-card" id="sc-hold" onclick="selectScenario('hold')">
+            <div class="scenario-card__title"><span class="sc-num">3</span>Hold it available</div>
+            <div class="scenario-card__desc">Leave the capacity in place as a strategic buffer for a decision not yet made. No financial impact shows up on the P&amp;L this month — the option itself is the value.</div>
+          </div>
+
+          <div class="input-group" id="margin-row" style="display:none;margin-top:1.1rem;">
+            <label for="margin">Contribution Margin on New Sales (%)</label>
+            <input type="number" id="margin" value="35" min="0" max="100" oninput="calc()" />
+            <span class="hint">Revenue minus materials and other variable costs, as a percentage — this is what actually drops through when freed capacity is filled with new volume.</span>
+          </div>
+          <p class="source-note" style="margin-top:1rem;">Practical Lean Accounting, Maskell &amp; Baggaley — p.83</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: RESULTS -->
+      <div>
+        <div class="result-hero">
+          <div class="result-hero__label" id="result-label">Alternative 1 — Annual Cost Saved</div>
+          <div class="result-hero__value" id="result-value">$210,608</div>
+          <div class="result-hero__sub" id="result-sub">Removing the freed 25% of value stream cost from the base, annualised.</div>
+        </div>
+
+        <div class="card">
+          <div class="cap-viz">
+            <div class="cap-viz-label"><span>Capacity Allocation</span><span id="cap-total-lbl">100% of value stream capacity</span></div>
+            <div class="cap-bar">
+              <div class="cap-seg cap-seg--used" id="cap-seg-used" style="width:75%;">75% in use</div>
+              <div class="cap-seg cap-seg--freed" id="cap-seg-freed" style="width:25%;">25% freed</div>
+            </div>
+            <div class="cap-legend">
+              <span><i style="background:var(--charcoal);"></i>Still producing current volume</span>
+              <span><i style="background:var(--yellow-dark);"></i>Freed by the kaizen improvement</span>
+            </div>
+          </div>
+
+          <div class="result-rows">
+            <div class="result-row"><span class="rr-label">Freed capacity, dollar value (monthly)</span><span class="rr-value" id="rr-freed-monthly">$175,507</span></div>
+            <div class="result-row"><span class="rr-label" id="rr-2-label">Monthly financial impact</span><span class="rr-value" id="rr-2-value">$17,551</span></div>
+            <div class="result-row"><span class="rr-label" id="rr-3-label">Annualised impact</span><span class="rr-value" id="rr-3-value">$210,608</span></div>
+          </div>
+
+          <div class="formula-box" id="formula-box">
+            <div class="formula-box__label">The Calculation</div>
+            <code id="formula-text">Freed capacity value = Total VS cost × Freed % = $702,026 × 25% = $175,507/mo<br>Alternative 1: this entire amount becomes a real, bookable cost reduction.</code>
+          </div>
+        </div>
+
+        <div class="insight" id="insight-box">
+          <div class="insight-header">
+            <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+            Why Alternative 1 Works This Way
+          </div>
+          <p id="insight-text">Eliminating the freed resources is the only alternative that shows up on a traditional income statement immediately — because it's a real reduction in actual spend, not an allocation. Value stream costing doesn't need a "variance" to explain it; the cost is either still there or it isn't.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ASSUMPTIONS & METHODOLOGY ═══════ -->
+<section class="section--white" style="padding:0 0 3.5rem;">
+  <div class="container">
+    <div class="card" style="border-color:var(--border);">
+      <div class="card-title">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Assumptions &amp; Methodology
+      </div>
+      <p style="font-size:0.88rem;color:var(--charcoal);margin-bottom:1.1rem;">This tool simplifies the book's capacity logic into a working calculator. Before sharing figures from it, note what's assumed:</p>
+      <ol style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.7rem;">
+        <li style="font-size:0.85rem;color:var(--charcoal);line-height:1.6;"><strong>Eliminate:</strong> assumes the freed share of value stream cost (Freed % × Total VS cost) is fully and directly removable — i.e. the freed resources' cost scales linearly with capacity freed. In practice, some costs are lumpy (a whole role, a whole lease) rather than perfectly divisible.</li>
+        <li style="font-size:0.85rem;color:var(--charcoal);line-height:1.6;"><strong>Grow:</strong> assumes freed capacity converts proportionally into new revenue (Revenue × Freed %). This is a simplifying assumption for the calculator — the book doesn't give an explicit formula for this conversion, since it depends on market demand actually being available to absorb the extra volume.</li>
+        <li style="font-size:0.85rem;color:var(--charcoal);line-height:1.6;"><strong>Grow:</strong> contribution margin is applied uniformly to the additional revenue, assuming the materials/variable cost ratio holds steady at higher volume.</li>
+        <li style="font-size:0.85rem;color:var(--charcoal);line-height:1.6;"><strong>Hold:</strong> shown as $0 immediate P&amp;L impact, consistent with the book's treatment — the freed capacity's value is preserved as optionality, not quantified as a financial figure.</li>
+        <li style="font-size:0.85rem;color:var(--charcoal);line-height:1.6;"><strong>All figures</strong> are monthly by default; annualised figures assume the freed capacity and its allocation are sustained at the same level across the full year.</li>
+      </ol>
+      <p style="font-size:0.78rem;color:var(--grey);margin-top:1.1rem;">Source: Practical Lean Accounting, Maskell &amp; Baggaley (2nd ed.), Chapter 4, p.77–84.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ KEY INSIGHT BANNER ═══════ -->
+<section class="section--white" style="padding:4rem 0;">
+  <div class="container">
+    <div class="banner">
+      <h2>Making money from lean requires a decision</h2>
+      <p>"Making money from lean manufacturing requires that the freed-up capacity be used in one of these ways. If not, the financial results will be disappointing." This is the single biggest reason lean improvements fail to show up on the P&amp;L — the capacity gets freed, but no one decides what to do with it.</p>
+      <cite>Practical Lean Accounting, Maskell &amp; Baggaley — Ch.4, p.83, "Making Money from Lean Manufacturing"</cite>
+      <a href="https://maskell.com/certification-program/" target="_blank" rel="noopener" class="btn btn--dark">BMA Certification by Nick Katko ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ WHY THIS MATTERS / EDU STRIP ═══════ -->
+<section class="section section--cream">
+  <div class="container">
+    <div class="eyebrow eyebrow--light">Understanding the Math</div>
+    <h2 style="font-size:clamp(1.7rem,3vw,2.2rem);margin:0.9rem 0 0.5rem;">Why the three alternatives behave so differently</h2>
+    <p style="max-width:62ch;color:var(--charcoal);font-size:0.96rem;">The book treats these as genuinely different financial events — not three ways of describing the same thing. Here's the reasoning behind each.</p>
+
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="num">1</div>
+        <h3>Eliminate — an actual cost reduction</h3>
+        <p>This is the only alternative that changes real spend. The freed capacity's share of value stream cost is removed from the cost base entirely, so it appears as a genuine, bookable saving — not an accounting allocation.</p>
+      </div>
+      <div class="edu-card">
+        <div class="num">2</div>
+        <h3>Grow — margin, not revenue, is the number that matters</h3>
+        <p>Filling freed capacity with new volume doesn't add fixed cost, so the financial gain is the contribution margin on that new revenue — materials and variable cost only. That's why the margin input changes the outcome so much.</p>
+      </div>
+      <div class="edu-card">
+        <div class="num">3</div>
+        <h3>Hold — the option itself has value</h3>
+        <p>No dollar figure appears this month. But the book is explicit that holding capacity available, rather than forcing a premature decision, is a legitimate strategic choice — the value shows up later, when the right opportunity arrives.</p>
+      </div>
+    </div>
+
+    <div class="bma-strip">
+      <div class="bma-strip__text">
+        <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffd559" stroke-width="1.8"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+        <div>
+          <strong>Want the certification behind this framework?</strong>
+          <span>BMA Lean Accounting Certification, taught by Nick Katko — grounded in the same book and chapter this tool is built from.</span>
+        </div>
+      </div>
+      <a href="https://maskell.com/certification-program/" target="_blank" rel="noopener" class="btn btn--primary btn--sm">BMA Certification ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ONBOARDING MODAL ═══════ -->
+<div class="ob-overlay" id="obOverlay" onclick="if(event.target===this)closeOB()">
+  <div class="ob-modal">
+    <div class="ob-modal__head">
+      <div class="ob-dots" id="obDots"></div>
+    </div>
+    <div class="ob-modal__body">
+      <div class="ob-step active" data-step="1">
+        <h3>What "freed capacity" actually means</h3>
+        <p>When a kaizen event removes waste — a changeover shortened, a defect eliminated, a batch resized — the people and machines that used to absorb that waste are no longer needed for it. That time is now available. The book calls this freed capacity, and it's the direct financial output of every lean improvement.</p>
+        <div class="ob-eg">The trap: freed capacity, left alone, shows up nowhere on a P&amp;L. It's invisible until someone decides what to do with it.</div>
+      </div>
+      <div class="ob-step" data-step="2">
+        <h3>Three alternatives — and only three</h3>
+        <p>Maskell and Baggaley narrow the decision to three real options: eliminate the resources for a direct cost saving, grow sales to fill the capacity with new revenue, or hold it available as a deliberate strategic choice. Every kaizen event eventually forces one of these three.</p>
+        <div class="ob-eg">There's no fourth option where you keep the resources, don't grow sales, and still see a financial benefit. That's the mistake this book is written to prevent.</div>
+      </div>
+      <div class="ob-step" data-step="3">
+        <h3>Why the calculator asks for what it asks for</h3>
+        <p>Total value stream cost and freed % tell you what the freed capacity is worth in dollars. Contribution margin tells you what a dollar of new revenue is actually worth once materials and variable costs are stripped out — which is why "grow" and "eliminate" rarely produce the same number.</p>
+      </div>
+      <div class="ob-step" data-step="4">
+        <h3>Ready to run your own numbers</h3>
+        <p>Replace the defaults with your value stream's real figures, freed capacity percentage, and expected contribution margin. Switch between the three alternatives to see how differently each one plays out.</p>
+        <div class="ob-eg">Reference: Practical Lean Accounting (Maskell &amp; Baggaley, 2nd ed.), Chapter 4, p.77–84 — "Managing Capacity."</div>
+      </div>
+    </div>
+    <div class="ob-modal__foot">
+      <button class="ob-skip" onclick="closeOB()">Skip</button>
+      <div class="ob-nav">
+        <button class="btn btn--outline btn--sm" id="obBack" onclick="obNav(-1)">Back</button>
+        <button class="btn btn--primary btn--sm" id="obNext" onclick="obNav(1)">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+<button class="ob-reopen" onclick="openOB()">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffd559" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+  Guide
+</button>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="ka-footer">
+  <div class="ka-footer__top">
+    <div>
+      <a href="http://toolkit.kaizenacademy.education/" class="ka-footer__logo">
+        <img src="https://firebasestorage.googleapis.com/v0/b/image-upload-ka.firebasestorage.app/o/Default%2Flogo_round.png?alt=media&token=5da7babb-b626-4f31-83b6-2075fa0be3bf" alt="Kaizen Academy" />
+        <span class="ka-footer__logo-name">Kaizen <span>Academy</span></span>
+      </a>
+      <p class="ka-footer__desc">Practical lean and continuous improvement training built for real workplaces. Structured, certificate-backed, and designed to create lasting change.</p>
+      <div class="ka-footer__cert">
+        <svg width="14" height="14" fill="#ffd559" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        Certificates by <strong>Kaizen Academy Australia</strong>
+      </div>
+    </div>
+    <div class="ka-footer__col">
+      <h4>Courses</h4>
+      <ul>
+        <li><a href="https://academy.continuousimprovement.education/p/toyota-production-system-and-lean-fundamentals1?coupon_code=KAIZEN20">TPS &amp; Lean Fundamentals</a></li>
+        <li><a href="https://academy.continuousimprovement.education/p/advanced-value-stream-mapping?coupon_code=KAIZEN20">Value Stream Mapping</a></li>
+        <li><a href="https://academy.continuousimprovement.education/p/business-process-management?coupon_code=KAIZEN20">Business Process Management</a></li>
+        <li><a href="https://academy.continuousimprovement.education/p/certified-lean-practitioner-training-bundle?coupon_code=KAIZEN20">Lean Practitioner Bundle</a></li>
+      </ul>
+    </div>
+    <div class="ka-footer__col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="https://www.linkedin.com/company/theciacademy" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.youtube.com/@ContinuousImprovementAcademy" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://maskell.com/certification-program/" target="_blank" rel="noopener">BMA Certification</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ka-footer__bottom">
+    <p class="ka-footer__copy">© <span id="kaYear"></span> Kaizen Academy Pty Ltd · Melbourne, Australia · ABN 44 682 421 745</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('kaYear').textContent = new Date().getFullYear();
+
+// ── STATE ──────────────────────────────
+let scenario = 'eliminate';
+
+function v(id){ return parseFloat(document.getElementById(id).value) || 0; }
+function fmtC(n){
+  const s = n < 0 ? '–$' : '$';
+  return s + Math.abs(Math.round(n)).toLocaleString('en-US');
+}
+
+function selectScenario(name){
+  scenario = name;
+  document.querySelectorAll('.scenario-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('sc-' + name).classList.add('selected');
+  document.getElementById('margin-row').style.display = (name === 'grow') ? 'block' : 'none';
+  calc();
+}
+
+function calc(){
+  const totalCost = v('total-cost');
+  const revenue = v('revenue');
+  const freedPct = v('freed-pct');
+  const margin = v('margin');
+
+  document.getElementById('freed-lbl').textContent = freedPct + '%';
+
+  // Capacity visualisation
+  const usedPct = 100 - freedPct;
+  document.getElementById('cap-seg-used').style.width = usedPct + '%';
+  document.getElementById('cap-seg-used').textContent = usedPct + '% in use';
+  document.getElementById('cap-seg-freed').style.width = freedPct + '%';
+  document.getElementById('cap-seg-freed').textContent = freedPct + '% freed';
+
+  const freedMonthly = totalCost * (freedPct / 100);
+  document.getElementById('rr-freed-monthly').textContent = fmtC(freedMonthly);
+
+  let label, value, sub, r2Label, r2Value, r3Label, r3Value, formula, insightTitle, insightText;
+
+  if (scenario === 'eliminate') {
+    const annual = freedMonthly * 12;
+    label = 'Alternative 1 — Annual Cost Saved';
+    value = fmtC(annual);
+    sub = `Removing the freed ${freedPct}% of value stream cost from the base, annualised.`;
+    r2Label = 'Monthly cost saved'; r2Value = fmtC(freedMonthly);
+    r3Label = 'Annualised saving'; r3Value = fmtC(annual);
+    formula = `Freed capacity value = Total VS cost × Freed %<br>= ${fmtC(totalCost)} × ${freedPct}% = ${fmtC(freedMonthly)}/mo<br>Alternative 1: this entire amount becomes a real, bookable cost reduction.`;
+    insightTitle = 'Why Alternative 1 Works This Way';
+    insightText = "Eliminating the freed resources is the only alternative that shows up on a traditional income statement immediately — because it's a real reduction in actual spend, not an allocation. Value stream costing doesn't need a \u201cvariance\u201d to explain it; the cost is either still there or it isn't.";
+  } else if (scenario === 'grow') {
+    const additionalRevenue = revenue * (freedPct / 100);
+    const profitImpact = additionalRevenue * (margin / 100);
+    const annualProfit = profitImpact * 12;
+    label = 'Alternative 2 — Annual Profit Impact';
+    value = fmtC(annualProfit);
+    sub = `New revenue filling the freed ${freedPct}% of capacity, at ${margin}% contribution margin.`;
+    r2Label = 'Additional monthly revenue potential'; r2Value = fmtC(additionalRevenue);
+    r3Label = 'Monthly profit impact'; r3Value = fmtC(profitImpact);
+    formula = `Additional revenue = Monthly revenue × Freed %<br>= ${fmtC(revenue)} × ${freedPct}% = ${fmtC(additionalRevenue)}/mo<br>Profit impact = Additional revenue × Contribution margin<br>= ${fmtC(additionalRevenue)} × ${margin}% = ${fmtC(profitImpact)}/mo`;
+    insightTitle = 'Why Margin — Not Revenue — Is the Real Number';
+    insightText = 'Filling freed capacity with new volume doesn\u2019t require new fixed cost, so the fixed portion of the value stream is unaffected. Only the variable cost of the new units matters, which means the true financial gain is the contribution margin on the additional revenue, not the revenue figure itself.';
+  } else {
+    label = 'Alternative 3 — Immediate Financial Impact';
+    value = '$0';
+    sub = `No dollar impact appears on this month\u2019s P&L. The freed capacity of ${fmtC(freedMonthly)}/mo is preserved as a strategic option.`;
+    r2Label = 'Capacity value held in reserve (monthly)'; r2Value = fmtC(freedMonthly);
+    r3Label = 'Immediate P&L impact'; r3Value = '$0';
+    formula = `Freed capacity value = Total VS cost × Freed %<br>= ${fmtC(totalCost)} × ${freedPct}% = ${fmtC(freedMonthly)}/mo<br>Alternative 3: this value is not converted to cash yet — it remains available as optionality.`;
+    insightTitle = 'Why Holding Can Be the Right Call';
+    insightText = 'Not every freed-capacity decision should be forced immediately. If eliminating resources would be premature or growth opportunities aren\u2019t yet available, the book treats holding capacity as a legitimate third alternative — the value is preserved for a better-timed decision, not lost.';
+  }
+
+  document.getElementById('result-label').textContent = label;
+  document.getElementById('result-value').textContent = value;
+  document.getElementById('result-sub').textContent = sub;
+  document.getElementById('rr-2-label').textContent = r2Label;
+  document.getElementById('rr-2-value').textContent = r2Value;
+  document.getElementById('rr-3-label').textContent = r3Label;
+  document.getElementById('rr-3-value').textContent = r3Value;
+  document.getElementById('formula-text').innerHTML = formula;
+  document.querySelector('#insight-box .insight-header').lastChild.textContent = ' ' + insightTitle;
+  document.getElementById('insight-text').textContent = insightText;
+}
+
+// ── ONBOARDING ─────────────────────────
+const OB_STEPS = 4;
+let obStep = 1;
+
+function buildDots(){
+  const dots = document.getElementById('obDots');
+  dots.innerHTML = '';
+  for(let i=1;i<=OB_STEPS;i++){
+    const d = document.createElement('div');
+    d.className = 'ob-dot' + (i===obStep?' active':'');
+    d.onclick = () => { obStep = i; renderOB(); };
+    dots.appendChild(d);
+  }
+}
+function renderOB(){
+  document.querySelectorAll('.ob-step').forEach(s => s.classList.toggle('active', parseInt(s.dataset.step)===obStep));
+  buildDots();
+  document.getElementById('obBack').style.visibility = obStep===1 ? 'hidden' : 'visible';
+  document.getElementById('obNext').textContent = obStep===OB_STEPS ? 'Start Calculating' : 'Next';
+}
+function obNav(dir){
+  if(obStep===OB_STEPS && dir===1){ closeOB(); document.getElementById('calculator').scrollIntoView({behavior:'smooth'}); return; }
+  obStep = Math.min(OB_STEPS, Math.max(1, obStep+dir));
+  renderOB();
+}
+function openOB(){
+  obStep = 1;
+  renderOB();
+  document.getElementById('obOverlay').classList.add('open');
+}
+function closeOB(){
+  document.getElementById('obOverlay').classList.remove('open');
+  try{ sessionStorage.setItem('cap2cash_ob_seen','1'); }catch(e){}
+}
+document.addEventListener('keydown', (e) => {
+  if(!document.getElementById('obOverlay').classList.contains('open')) return;
+  if(e.key==='Escape') closeOB();
+  if(e.key==='ArrowRight') obNav(1);
+  if(e.key==='ArrowLeft') obNav(-1);
+});
+
+// Auto-show on first visit
+setTimeout(() => {
+  try{
+    if(!sessionStorage.getItem('cap2cash_ob_seen')) openOB();
+  }catch(e){ openOB(); }
+}, 350);
+
+// Initial calc
+calc();
+</script>
+
+<script type="module" src="../shared/auth-header.js"></script>
+<script type="module">
+  import { onAuthChanged } from '../shared/auth.js';
+  onAuthChanged(user => {
+    document.documentElement.classList.remove('auth-loading');
+    if (!user) window.location.href = './';
+  });
+</script>
+</body>
+</html>

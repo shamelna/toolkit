@@ -1,0 +1,381 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "auth": {
+    "providers": {
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "Kaizen Academy Toolkit",
+        "supportEmail": "eng.a.redwan@gmail.com",
+        "authorizedRedirectUris": [
+          "https://kaizen-academy-toolkit.web.app",
+          "https://toolkit.kaizenacademy.education"
+        ]
+      }
+    }
+  },
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "**/functions/**",
+      "**/src/**",
+      "**/*.ts",
+      "**/*.tsx",
+      "**/vite.config.ts",
+      "**/tsconfig.json",
+      "**/scripts/**"
+    ],
+    "redirects": [
+      {
+        "source": "/Survey",
+        "destination": "/survey",
+        "type": 301
+      },
+      {
+        "source": "/Survey/**",
+        "destination": "/survey/:splat",
+        "type": 301
+      },
+      {
+        "source": "/5s",
+        "destination": "/5S",
+        "type": 301
+      },
+      {
+        "source": "/5s/**",
+        "destination": "/5S/:splat",
+        "type": 301
+      },
+      {
+        "source": "/7-qc-tools",
+        "destination": "/7-QC-Tools",
+        "type": 301
+      },
+      {
+        "source": "/7-qc-tools/**",
+        "destination": "/7-QC-Tools/:splat",
+        "type": 301
+      },
+      {
+        "source": "/vsm",
+        "destination": "/VSM",
+        "type": 301
+      },
+      {
+        "source": "/vsm/**",
+        "destination": "/VSM/:splat",
+        "type": 301
+      },
+      {
+        "source": "/tpm",
+        "destination": "/TPM",
+        "type": 301
+      },
+      {
+        "source": "/tpm/**",
+        "destination": "/TPM/:splat",
+        "type": 301
+      },
+      {
+        "source": "/doe-navigator",
+        "destination": "/DOE-Navigator",
+        "type": 301
+      },
+      {
+        "source": "/doe-navigator/**",
+        "destination": "/DOE-Navigator/:splat",
+        "type": 301
+      },
+      {
+        "source": "/accounting",
+        "destination": "/Accounting",
+        "type": 301
+      },
+      {
+        "source": "/accounting/**",
+        "destination": "/Accounting/:splat",
+        "type": 301
+      },
+      {
+        "source": "/flow-simulation",
+        "destination": "/Flow Simulation",
+        "type": 301
+      },
+      {
+        "source": "/flow-simulation/**",
+        "destination": "/Flow Simulation/:splat",
+        "type": 301
+      },
+      {
+        "source": "/queue",
+        "destination": "/Queue",
+        "type": 301
+      },
+      {
+        "source": "/queue/**",
+        "destination": "/Queue/:splat",
+        "type": 301
+      },
+      {
+        "source": "/vsm-studio",
+        "destination": "/VSM-Studio",
+        "type": 301
+      },
+      {
+        "source": "/vsm-studio/**",
+        "destination": "/VSM-Studio/:splat",
+        "type": 301
+      },
+      {
+        "source": "/academy-feedback",
+        "destination": "/Academy-Feedback",
+        "type": 301
+      },
+      {
+        "source": "/academy-feedback/**",
+        "destination": "/Academy-Feedback/:splat",
+        "type": 301
+      },
+      {
+        "source": "/bpmn-studio",
+        "destination": "/BPMN-Studio",
+        "type": 301
+      },
+      {
+        "source": "/bpmn-studio/**",
+        "destination": "/BPMN-Studio/:splat",
+        "type": 301
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "function": "api"
+      },
+      {
+        "source": "/tools/7qc",
+        "destination": "/7-QC-Tools/index.html"
+      },
+      {
+        "source": "/tools/7qc/app",
+        "destination": "/7-QC-Tools/app.html"
+      },
+      {
+        "source": "/tools/vsm",
+        "destination": "/VSM/index.html"
+      },
+      {
+        "source": "/tools/vsm/app",
+        "destination": "/VSM/app.html"
+      },
+      {
+        "source": "/tools/doe",
+        "destination": "/DOE-Navigator/index.html"
+      },
+      {
+        "source": "/tools/doe/app",
+        "destination": "/DOE-Navigator/app.html"
+      },
+      {
+        "source": "/tools/flow-sim",
+        "destination": "/Flow Simulation/index.html"
+      },
+      {
+        "source": "/tools/flow-sim/app",
+        "destination": "/Flow Simulation/app.html"
+      },
+      {
+        "source": "/tools/assessment",
+        "destination": "/survey/index.html"
+      },
+      {
+        "source": "/tools/assessment/app",
+        "destination": "/survey/app.html"
+      },
+      {
+        "source": "/7-QC-Tools",
+        "destination": "/7-QC-Tools/index.html"
+      },
+      {
+        "source": "/7-QC-Tools/**/!(*.*)",
+        "destination": "/7-QC-Tools/app.html"
+      },
+      {
+        "source": "/7qc/**",
+        "destination": "/7-QC-Tools/app.html"
+      },
+      {
+        "source": "/vsm/**/!(*.*)",
+        "destination": "/VSM/app.html"
+      },
+      {
+        "source": "/VSM/**/!(*.*)",
+        "destination": "/VSM/app.html"
+      },
+      {
+        "source": "/tpm/**/!(*.*)",
+        "destination": "/TPM/index.html"
+      },
+      {
+        "source": "/TPM/**/!(*.*)",
+        "destination": "/TPM/index.html"
+      },
+      {
+        "source": "/doe/**/!(*.*)",
+        "destination": "/DOE-Navigator/index.html"
+      },
+      {
+        "source": "/DOE-Navigator/**/!(*.*)",
+        "destination": "/DOE-Navigator/index.html"
+      },
+      {
+        "source": "/Accounting/**/!(*.*)",
+        "destination": "/Accounting/index.html"
+      },
+      {
+        "source": "/Flow-Simulation/**/!(*.*)",
+        "destination": "/Flow-Simulation/index.html"
+      },
+      {
+        "source": "/survey",
+        "destination": "/survey/index.html"
+      },
+      {
+        "source": "/survey/results",
+        "destination": "/survey/results.html"
+      },
+      {
+        "source": "/academy-feedback",
+        "destination": "/Academy-Feedback/index.html"
+      },
+      {
+        "source": "/academy-feedback/**",
+        "destination": "/Academy-Feedback/index.html"
+      },
+      {
+        "source": "/kaizen-sensei",
+        "destination": "/kaizen-sensei/index.html"
+      },
+      {
+        "source": "/kaizen-sensei/app",
+        "destination": "/kaizen-sensei/app.html"
+      },
+      {
+        "source": "/kaizen-sensei/app/**",
+        "destination": "/kaizen-sensei/app.html"
+      },
+      {
+        "source": "/kaizen-sensei/**/!(*.*)",
+        "destination": "/kaizen-sensei/index.html"
+      },
+      {
+        "source": "/vsm-studio",
+        "destination": "/VSM-Studio/index.html"
+      },
+      {
+        "source": "/vsm-studio/app",
+        "destination": "/VSM-Studio/app.html"
+      },
+      {
+        "source": "/tools/vsm-studio",
+        "destination": "/VSM-Studio/index.html"
+      },
+      {
+        "source": "/tools/vsm-studio/app",
+        "destination": "/VSM-Studio/app.html"
+      },
+      {
+        "source": "/VSM-Studio/**/!(*.*)",
+        "destination": "/VSM-Studio/index.html"
+      },
+      {
+        "source": "/tools/sensei",
+        "destination": "/kaizen-sensei/index.html"
+      },
+      {
+        "source": "/tools/bpmn",
+        "destination": "/BPMN-Studio/index.html"
+      },
+      {
+        "source": "/tools/bpmn/app",
+        "destination": "/BPMN-Studio/app.html"
+      },
+      {
+        "source": "/bpmn-studio/**/!(*.*)",
+        "destination": "/BPMN-Studio/index.html"
+      },
+      {
+        "source": "/BPMN-Studio/**/!(*.*)",
+        "destination": "/BPMN-Studio/index.html"
+      },
+      {
+        "source": "/5S",
+        "destination": "/5S/index.html"
+      },
+      {
+        "source": "/5S/app",
+        "destination": "/5S/app.html"
+      },
+      {
+        "source": "/5S/app/**",
+        "destination": "/5S/app.html"
+      },
+      {
+        "source": "/5S/**/!(*.*)",
+        "destination": "/5S/index.html"
+      },
+      {
+        "source": "/capacity-to-cash",
+        "destination": "/capacity-to-cash/index.html"
+      },
+      {
+        "source": "/capacity-to-cash/app",
+        "destination": "/capacity-to-cash/app.html"
+      },
+      {
+        "source": "/capacity-to-cash/app/**",
+        "destination": "/capacity-to-cash/app.html"
+      },
+      {
+        "source": "/capacity-to-cash/**/!(*.*)",
+        "destination": "/capacity-to-cash/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(js|mjs)",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/javascript; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "**/*.css",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/css; charset=utf-8"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      }
+    ]
+  },
+  "functions": {
+    "source": "functions",
+    "runtime": "nodejs22"
+  }
+}
