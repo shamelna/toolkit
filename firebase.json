@@ -343,6 +343,10 @@
       {
         "source": "/capacity-to-cash/**/!(*.*)",
         "destination": "/capacity-to-cash/index.html"
+      },
+      {
+        "source": "/ctc.html",
+        "destination": "/capacity-to-cash/ctc.html"
       }
     ],
     "headers": [

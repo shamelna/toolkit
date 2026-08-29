@@ -194,6 +194,7 @@ module.exports = [
     files: [
       { src: 'Lean accounting capacity to cash/landing.html', dest: 'index.html' },
       { src: 'Lean accounting capacity to cash/app.html', dest: 'app.html' },
+      { src: 'Lean accounting capacity to cash/ctc.html', dest: 'ctc.html' },
     ],
   },
 ];
