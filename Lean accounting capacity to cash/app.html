@@ -151,19 +151,6 @@ input[type=number]:focus{outline:2px solid var(--yellow);outline-offset:1px;bord
 .bma-strip__text strong{display:block;color:var(--white);font-family:var(--font-d);font-weight:700;font-size:0.92rem;}
 .bma-strip__text span{display:block;color:var(--grey);font-size:0.78rem;margin-top:2px;}
 
-details.meth{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:0;box-shadow:var(--shadow-sm);}
-details.meth summary{list-style:none;cursor:pointer;padding:1.15rem 1.6rem;display:flex;align-items:center;gap:0.6rem;font-family:var(--font-d);font-weight:700;font-size:0.95rem;color:var(--black);}
-details.meth summary::-webkit-details-marker{display:none;}
-details.meth summary .chev{margin-left:auto;transition:transform var(--trans);}
-details.meth[open] summary .chev{transform:rotate(180deg);}
-details.meth .meth-body{padding:0 1.6rem 1.6rem;}
-details.meth summary span.sm{font-family:var(--font-b);font-weight:400;font-size:0.8rem;color:var(--grey);}
-.val-table{width:100%;border-collapse:collapse;font-size:0.82rem;margin-top:0.8rem;}
-.val-table th,.val-table td{padding:0.45rem 0.6rem;border-bottom:1px solid var(--border);text-align:right;}
-.val-table th{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--grey);font-weight:700;}
-.val-table th:first-child,.val-table td:first-child{text-align:left;}
-.val-ok{color:#2f7d4f;font-weight:700;}
-.val-note{color:var(--nonprod);font-weight:700;}
 
 .ob-overlay{position:fixed;inset:0;background:rgba(13,13,13,0.72);z-index:1000;display:none;align-items:center;justify-content:center;padding:1.5rem;}
 .ob-overlay.open{display:flex;}
@@ -245,7 +232,7 @@ details.meth summary span.sm{font-family:var(--font-b);font-weight:400;font-size
       <a href="#calculator" class="btn btn--primary">Start Calculating →</a>
       <button class="btn btn--outline-light" onclick="openOB()">How This Works</button>
     </div>
-    <p style="margin-top:2rem;font-size:0.78rem;color:var(--grey);">Method follows <em>Practical Lean Accounting</em> (Maskell &amp; Baggaley, 2nd ed.), Ch.4 — validated against the book's worked example.</p>
+    <p style="margin-top:2rem;font-size:0.78rem;color:var(--grey);">Method follows <em>Practical Lean Accounting</em> (Maskell &amp; Baggaley, 2nd ed.), Ch.4.</p>
   </div>
 </section>
 
@@ -480,37 +467,6 @@ details.meth summary span.sm{font-family:var(--font-b);font-weight:400;font-size
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- METHODOLOGY -->
-<section class="section--white" style="padding:0 0 2rem;">
-  <div class="container">
-    <details class="meth">
-      <summary>
-        <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        Methodology &amp; source validation
-        <span class="sm">Where the formulas come from, and how they check out</span>
-        <svg class="icon chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8a8a8a" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-      </summary>
-      <div class="meth-body">
-        <p style="font-size:0.88rem;color:var(--charcoal);margin-bottom:0.4rem;">The calculation method follows <em>Practical Lean Accounting</em> (Maskell &amp; Baggaley, 2nd ed.), Chapter 4. The default figures reproduce that chapter's worked electronics-controllers example, so the tool's output can be checked directly against published results rather than taken on trust.</p>
-        <table class="val-table">
-          <thead><tr><th>Figure</th><th>Published</th><th>This tool</th><th>Note</th></tr></thead>
-          <tbody>
-            <tr><td>Alt 1 — value stream profit</td><td>$662,107</td><td>$671,426</td><td class="val-note">+1.4%</td></tr>
-            <tr><td>Alt 2 — added revenue</td><td>$445,500</td><td>$445,500</td><td class="val-ok">Exact</td></tr>
-            <tr><td>Alt 2 — added material cost</td><td>$133,000</td><td>$133,000</td><td class="val-ok">Exact</td></tr>
-            <tr><td>Alt 2 — bottleneck max units</td><td>800</td><td>801</td><td class="val-ok">Rounding</td></tr>
-            <tr><td>Alt 2 — value stream profit</td><td>$911,564</td><td>$955,104</td><td class="val-note">See note</td></tr>
-          </tbody>
-        </table>
-        <p style="font-size:0.78rem;color:var(--grey);margin-top:0.9rem;line-height:1.6;">
-          <strong>Alternative 1:</strong> the published conversion cost reduction is $28,043 from the future state, against $37,363 here (17.5 × $2,135). The published figure nets out four second-shift people already removed in reaching the future state; entering 13.5 rather than 17.5 reproduces it closely.<br />
-          <strong>Alternative 2:</strong> the published table adds the $133,000 of new material to the <em>current</em> state material cost rather than the future state's, carrying a $35,000 inventory reduction back out. This tool applies the change to the future state consistently, which accounts for the difference.
-        </p>
-      </div>
-    </details>
   </div>
 </section>
 
