@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Lean Accounting – Capacity to Cash | Kaizen Academy Toolkit</title>
-<meta name="description" content="Quantify the two alternatives for freed capacity — grow the business or eliminate the resources — using the method from Practical Lean Accounting." />
+<meta name="description" content="A guided tool for turning freed capacity into a financial decision — redeploy the resources or grow the value stream." />
 <link rel="icon" href="http://practitioner.kaizenacademy.education/Tcia.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,179 +25,200 @@ body{font-family:var(--font-b);background:var(--light);color:var(--charcoal);lin
 h1,h2,h3,h4{font-family:var(--font-d);color:var(--black);letter-spacing:-0.02em;}
 a{color:inherit;}
 .container{max-width:1200px;margin:0 auto;padding:0 2rem;}
-.section{padding:5rem 0;}
-.section--white{background:var(--white);}
-.section--cream{background:var(--cream);}
-.section--light{background:var(--light);}
+.narrow{max-width:760px;margin:0 auto;}
 svg.icon{display:block;flex-shrink:0;}
-.eyebrow{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.18em;border-radius:999px;padding:0.4rem 0.9rem;}
-.eyebrow--dark{color:var(--yellow);border:1px solid rgba(255,213,89,0.4);}
-.eyebrow--light{color:var(--charcoal);border:1px solid var(--border);}
-.btn{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-d);font-weight:700;font-size:0.95rem;text-decoration:none;border-radius:8px;padding:0.9rem 1.6rem;min-height:44px;border:2px solid transparent;transition:transform var(--trans),box-shadow var(--trans);cursor:pointer;}
+.btn{display:inline-flex;align-items:center;gap:0.5rem;font-family:var(--font-d);font-weight:700;font-size:0.92rem;text-decoration:none;border-radius:8px;padding:0.85rem 1.5rem;min-height:44px;border:2px solid transparent;transition:transform var(--trans),box-shadow var(--trans);cursor:pointer;}
 .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
 .btn--primary{background:var(--yellow);color:var(--black);}
 .btn--dark{background:var(--black);color:var(--yellow);}
 .btn--outline{background:transparent;color:var(--black);border-color:var(--border);}
-.btn--outline-light{background:transparent;color:var(--white);border-color:rgba(255,255,255,0.3);}
-.btn--sm{padding:0.55rem 1.1rem;font-size:0.82rem;min-height:36px;}
+.btn--ghost{background:transparent;color:var(--grey);border-color:transparent;padding:0.6rem 0.8rem;min-height:36px;font-size:0.82rem;}
+.btn--ghost:hover{color:var(--black);transform:none;box-shadow:none;}
+.btn--sm{padding:0.5rem 1rem;font-size:0.8rem;min-height:36px;}
+.btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;box-shadow:none;}
 
+/* HEADER */
 .ka-header{position:sticky;top:0;z-index:100;background:var(--black);border-bottom:2px solid var(--yellow);}
-.ka-header__bar{max-width:1200px;margin:0 auto;padding:0 2rem;height:70px;display:flex;align-items:center;justify-content:space-between;gap:2rem;}
-.ka-logo{display:flex;align-items:center;gap:0.75rem;text-decoration:none;flex-shrink:0;}
-.ka-logo img{width:42px;height:42px;border-radius:50%;border:2px solid var(--yellow);object-fit:cover;}
+.ka-header__bar{max-width:1200px;margin:0 auto;padding:0 2rem;height:68px;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;}
+.ka-logo{display:flex;align-items:center;gap:0.7rem;text-decoration:none;flex-shrink:0;}
+.ka-logo img{width:40px;height:40px;border-radius:50%;border:2px solid var(--yellow);object-fit:cover;}
 .ka-logo__text{display:flex;flex-direction:column;line-height:1;}
-.ka-logo__name{font-family:var(--font-d);font-weight:800;font-size:1.05rem;color:var(--white);letter-spacing:-0.02em;}
+.ka-logo__name{font-family:var(--font-d);font-weight:800;font-size:1rem;color:var(--white);letter-spacing:-0.02em;}
 .ka-logo__name span{color:var(--yellow);}
-.ka-logo__tagline{font-size:0.62rem;font-weight:300;color:var(--grey);letter-spacing:0.12em;text-transform:uppercase;margin-top:2px;font-family:var(--font-b);}
-.ka-header__cta{display:inline-flex;align-items:center;gap:0.4rem;background:var(--yellow);color:var(--black);font-family:var(--font-d);font-size:0.82rem;font-weight:700;text-decoration:none;padding:0.55rem 1.2rem;border-radius:6px;border:2px solid var(--yellow);transition:background var(--trans),color var(--trans);flex-shrink:0;white-space:nowrap;}
-.ka-header__cta:hover{background:transparent;color:var(--yellow);}
+.ka-logo__tagline{font-size:0.6rem;font-weight:300;color:var(--grey);letter-spacing:0.12em;text-transform:uppercase;margin-top:2px;}
+.hdr-actions{display:flex;align-items:center;gap:0.5rem;}
+.hdr-btn{display:inline-flex;align-items:center;gap:0.35rem;font-family:var(--font-b);font-size:0.76rem;font-weight:700;color:var(--grey-light);background:transparent;border:1px solid var(--mid);border-radius:6px;padding:0.42rem 0.75rem;cursor:pointer;transition:border-color var(--trans),color var(--trans);white-space:nowrap;}
+.hdr-btn:hover{border-color:var(--yellow);color:var(--yellow);}
 
-.hero{padding:4.5rem 0 4rem;background:var(--black);}
-.hero__inner{max-width:780px;}
-.hero h1{font-size:clamp(2.2rem,4.4vw,3.3rem);font-weight:800;color:var(--white);line-height:1.13;margin:1.1rem 0 1.2rem;}
-.hero h1 em{font-style:normal;color:var(--yellow);}
-.hero p.lead{font-size:clamp(1rem,1.4vw,1.14rem);color:var(--grey-light);max-width:58ch;margin-bottom:1.8rem;}
-.hero__actions{display:flex;gap:0.9rem;flex-wrap:wrap;}
-.hero__quote{margin-top:2.4rem;border-left:3px solid var(--yellow);padding:0.9rem 1.3rem;background:rgba(255,213,89,0.06);border-radius:0 8px 8px 0;max-width:660px;}
-.hero__quote p{font-size:0.94rem;color:var(--grey-light);font-style:italic;line-height:1.6;}
-.hero__quote cite{display:block;margin-top:0.5rem;font-style:normal;font-size:0.72rem;color:var(--grey);text-transform:uppercase;letter-spacing:0.08em;}
+/* PROGRESS */
+.progress{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:68px;z-index:90;}
+.progress__inner{max-width:960px;margin:0 auto;padding:1rem 2rem;display:flex;align-items:center;gap:0.5rem;}
+.pstep{display:flex;align-items:center;gap:0.5rem;flex:1;}
+.pstep__dot{width:26px;height:26px;border-radius:50%;background:var(--light-2);color:var(--grey);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;font-size:0.72rem;flex-shrink:0;transition:background var(--trans),color var(--trans);}
+.pstep.active .pstep__dot{background:var(--yellow);color:var(--black);}
+.pstep.done .pstep__dot{background:var(--black);color:var(--yellow);}
+.pstep__lbl{font-size:0.74rem;font-weight:700;color:var(--grey);white-space:nowrap;}
+.pstep.active .pstep__lbl{color:var(--black);}
+.pstep__line{flex:1;height:2px;background:var(--border);border-radius:2px;}
+.pstep.done .pstep__line{background:var(--black);}
 
-.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
-.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.75rem;box-shadow:var(--shadow-sm);}
-.card + .card{margin-top:1.5rem;}
-.card-title{font-family:var(--font-d);font-size:1.02rem;font-weight:700;color:var(--black);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem;}
-.sub-head{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--grey);margin:1.3rem 0 0.8rem;padding-top:1.1rem;border-top:1px solid var(--border);}
-.sub-head:first-of-type{margin-top:0;padding-top:0;border-top:none;}
-.input-group{margin-bottom:1.1rem;}
-.input-group label{display:block;font-size:0.82rem;font-weight:700;color:var(--black);margin-bottom:0.4rem;}
-.hint{display:block;font-size:0.72rem;font-weight:400;color:var(--grey);margin-top:0.3rem;line-height:1.5;}
-input[type=number]{width:100%;font-family:var(--font-b);font-size:0.92rem;padding:0.62rem 0.85rem;border:1px solid var(--border);border-radius:6px;background:var(--light);color:var(--black);}
-input[type=number]:focus{outline:2px solid var(--yellow);outline-offset:1px;border-color:var(--yellow-dark);}
-.row-2{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
-.toolbar{display:flex;gap:0.4rem;margin-left:auto;}
-.tool-btn{display:inline-flex;align-items:center;gap:0.32rem;font-family:var(--font-b);font-size:0.72rem;font-weight:700;color:var(--charcoal);background:var(--light);border:1px solid var(--border);border-radius:6px;padding:0.35rem 0.6rem;cursor:pointer;transition:background var(--trans),border-color var(--trans);}
+/* WIZARD */
+.wiz{padding:3rem 0 5rem;}
+.wstep{display:none;}
+.wstep.active{display:block;}
+.wcard{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:2.4rem;box-shadow:var(--shadow-sm);}
+.wkicker{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.16em;color:var(--yellow-dark);margin-bottom:0.7rem;}
+.wcard h2{font-size:clamp(1.5rem,2.8vw,2rem);font-weight:800;line-height:1.2;margin-bottom:0.8rem;}
+.wintro{font-size:1rem;color:var(--charcoal);margin-bottom:1.8rem;max-width:62ch;}
+.wnav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:2rem;padding-top:1.6rem;border-top:1px solid var(--border);}
+
+/* LEGEND */
+.legend{display:flex;gap:1.4rem;flex-wrap:wrap;background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:0.7rem 1rem;margin-bottom:1.6rem;}
+.legend span{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.76rem;color:var(--charcoal);}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;flex-shrink:0;}
+.i-in{background:var(--white);border:1.5px solid var(--yellow-dark);}
+.i-calc{background:var(--light-2);border:1.5px solid var(--border);}
+
+/* FIELDS */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
+.field{margin-bottom:1.1rem;}
+.field__top{display:flex;align-items:center;gap:0.45rem;margin-bottom:0.4rem;}
+.field label{font-size:0.85rem;font-weight:700;color:var(--black);}
+.defbtn{width:17px;height:17px;border-radius:50%;background:var(--light-2);color:var(--charcoal);border:none;font-size:0.66rem;font-weight:800;font-family:var(--font-d);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background var(--trans),color var(--trans);}
+.defbtn:hover{background:var(--yellow);color:var(--black);}
+.defbox{display:none;background:var(--cream);border:1px solid var(--border);border-left:3px solid var(--yellow);border-radius:0 8px 8px 0;padding:0.75rem 0.95rem;margin-bottom:0.55rem;font-size:0.8rem;color:var(--charcoal);line-height:1.6;}
+.defbox.open{display:block;}
+.defbox em{display:block;margin-top:0.4rem;color:var(--grey);font-style:normal;font-size:0.76rem;}
+.field input[type=number]{width:100%;font-family:var(--font-b);font-size:0.95rem;padding:0.65rem 0.85rem;border:1.5px solid var(--yellow-dark);border-radius:6px;background:var(--white);color:var(--black);}
+.field input[type=number]:focus{outline:2px solid var(--yellow);outline-offset:1px;}
+.field input::placeholder{color:#c4c4c4;}
+.fhint{display:block;font-size:0.74rem;color:var(--grey);margin-top:0.32rem;line-height:1.5;}
+
+.calcbox{background:var(--light-2);border:1.5px solid var(--border);border-radius:8px;padding:0.85rem 1rem;margin-top:0.2rem;}
+.calcbox__row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:0.28rem 0;}
+.calcbox__row .cl{font-size:0.82rem;color:var(--charcoal);display:flex;align-items:center;gap:0.4rem;}
+.calcbox__row .cv{font-family:var(--font-d);font-weight:800;font-size:0.98rem;color:var(--black);}
+.calcbox__row.hi .cv{color:var(--yellow-dark);}
+.calcbox__row + .calcbox__row{border-top:1px solid rgba(13,13,13,0.07);}
+.chip{font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;background:var(--white);border:1px solid var(--border);border-radius:999px;padding:1px 7px;color:var(--grey);}
+
+.eg{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1.5rem;}
+.eg__h{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--grey);margin-bottom:0.45rem;}
+.eg p{font-size:0.85rem;color:var(--charcoal);line-height:1.6;}
+
+.note-yellow{background:var(--yellow-soft);border:1px solid var(--yellow-border);border-radius:8px;padding:1rem 1.2rem;font-size:0.86rem;color:var(--charcoal);line-height:1.6;margin-bottom:1.5rem;}
+.note-yellow strong{color:var(--black);}
+
+.sub-h{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--grey);margin:1.6rem 0 0.9rem;padding-top:1.3rem;border-top:1px solid var(--border);}
+.sub-h:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+/* PATH CARDS */
+.paths{display:flex;flex-direction:column;gap:0.9rem;}
+.path{border:1.5px solid var(--border);border-radius:12px;padding:1.3rem 1.5rem;cursor:pointer;transition:border-color var(--trans),background var(--trans);}
+.path:hover{border-color:var(--yellow-dark);}
+.path.selected{border-color:var(--yellow-dark);background:var(--yellow-soft);}
+.path__t{display:flex;align-items:center;gap:0.7rem;font-family:var(--font-d);font-weight:700;font-size:1.02rem;color:var(--black);margin-bottom:0.4rem;}
+.path__n{width:26px;height:26px;border-radius:50%;background:var(--light-2);color:var(--charcoal);display:flex;align-items:center;justify-content:center;font-size:0.76rem;font-weight:800;flex-shrink:0;}
+.path.selected .path__n{background:var(--yellow);color:var(--black);}
+.path__d{font-size:0.86rem;color:var(--grey);line-height:1.6;}
+.path__ex{font-size:0.79rem;color:var(--charcoal);margin-top:0.6rem;padding-top:0.6rem;border-top:1px dashed var(--border);}
+
+/* WORKSPACE */
+.ws{display:none;padding:2.5rem 0 5rem;}
+.ws.active{display:block;}
+.ws-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:2rem;align-items:start;}
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.6rem;box-shadow:var(--shadow-sm);}
+.card + .card{margin-top:1.4rem;}
+.card-title{font-family:var(--font-d);font-size:0.98rem;font-weight:700;color:var(--black);margin-bottom:1.1rem;display:flex;align-items:center;gap:0.5rem;}
+.card-title .rt{margin-left:auto;display:flex;gap:0.4rem;}
+.tool-btn{display:inline-flex;align-items:center;gap:0.3rem;font-family:var(--font-b);font-size:0.72rem;font-weight:700;color:var(--charcoal);background:var(--light);border:1px solid var(--border);border-radius:6px;padding:0.35rem 0.6rem;cursor:pointer;}
 .tool-btn:hover{background:var(--light-2);border-color:var(--yellow-dark);}
 
-.derived{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:0.75rem 0.95rem;margin-top:0.2rem;}
-.d-row{display:flex;justify-content:space-between;font-size:0.8rem;color:var(--grey);padding:0.24rem 0;}
-.d-row strong{font-family:var(--font-d);font-weight:700;color:var(--black);}
-.d-row--hi{border-top:1px solid var(--border);margin-top:0.35rem;padding-top:0.45rem;}
-.d-row--hi strong{color:var(--yellow-dark);}
+.result-hero{background:var(--black);border-radius:12px;padding:1.6rem 1.75rem;color:var(--white);margin-bottom:1.4rem;}
+.result-hero__label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--yellow);margin-bottom:0.5rem;}
+.result-hero__value{font-family:var(--font-d);font-size:2.2rem;font-weight:800;letter-spacing:-0.02em;line-height:1;}
+.result-hero__sub{font-size:0.84rem;color:var(--grey-light);margin-top:0.6rem;line-height:1.55;}
 
-.scenario-card{border:1.5px solid var(--border);border-radius:10px;padding:1rem 1.1rem;margin-bottom:0.7rem;cursor:pointer;transition:border-color var(--trans),background var(--trans);}
-.scenario-card:last-of-type{margin-bottom:0;}
-.scenario-card:hover{border-color:var(--yellow-dark);}
-.scenario-card.selected{border-color:var(--yellow-dark);background:var(--yellow-soft);}
-.scenario-card__title{display:flex;align-items:center;gap:0.6rem;font-family:var(--font-d);font-weight:700;font-size:0.92rem;color:var(--black);margin-bottom:0.35rem;}
-.sc-num{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--light-2);color:var(--charcoal);font-size:0.75rem;font-weight:800;flex-shrink:0;}
-.scenario-card.selected .sc-num{background:var(--yellow);color:var(--black);}
-.scenario-card__desc{font-size:0.78rem;color:var(--grey);line-height:1.55;}
-
-.panel{margin-top:0.9rem;padding-top:0.9rem;border-top:1px dashed var(--border);}
-.panel.hidden{display:none;}
-
-.result-hero{background:var(--black);border-radius:12px;padding:1.6rem 1.75rem;color:var(--white);margin-bottom:1.25rem;}
-.result-hero__label{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--yellow);margin-bottom:0.5rem;}
-.result-hero__value{font-family:var(--font-d);font-size:2.3rem;font-weight:800;letter-spacing:-0.02em;line-height:1;}
-.result-hero__sub{font-size:0.85rem;color:var(--grey-light);margin-top:0.6rem;line-height:1.55;}
-
-.cap-viz{margin-bottom:1.4rem;}
-.cap-viz + .cap-viz{margin-top:-0.5rem;}
+.cap-viz{margin-bottom:1.2rem;}
 .cap-viz-label{display:flex;justify-content:space-between;font-size:0.74rem;font-weight:700;color:var(--charcoal);margin-bottom:0.35rem;}
-.cap-bar{display:flex;height:30px;border-radius:6px;overflow:hidden;border:1px solid var(--border);}
-.cap-seg{display:flex;align-items:center;justify-content:center;font-size:0.66rem;font-weight:700;color:var(--white);transition:width var(--trans);white-space:nowrap;overflow:hidden;}
-.cap-seg--p{background:var(--prod);}
-.cap-seg--n{background:var(--nonprod);}
-.cap-seg--a{background:var(--avail);color:var(--black);}
-.cap-legend{display:flex;gap:1.1rem;margin-top:0.6rem;flex-wrap:wrap;}
-.cap-legend span{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.73rem;color:var(--grey);}
-.cap-legend i{width:10px;height:10px;border-radius:2px;display:inline-block;}
+.cap-bar{display:flex;height:28px;border-radius:6px;overflow:hidden;border:1px solid var(--border);background:var(--light-2);}
+.cap-seg{display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;color:var(--white);transition:width var(--trans);overflow:hidden;white-space:nowrap;}
+.cap-legend{display:flex;gap:1rem;margin-top:0.55rem;flex-wrap:wrap;}
+.cap-legend span{display:inline-flex;align-items:center;gap:0.35rem;font-size:0.72rem;color:var(--grey);}
+.cap-legend i{width:9px;height:9px;border-radius:2px;display:inline-block;}
 
-.pl-table{width:100%;border-collapse:collapse;margin-top:0.4rem;}
-.pl-table th{font-family:var(--font-b);font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--grey);text-align:right;padding:0.4rem 0.5rem;border-bottom:1px solid var(--border);}
-.pl-table th:first-child{text-align:left;}
-.pl-table td{font-size:0.84rem;padding:0.42rem 0.5rem;text-align:right;border-bottom:1px solid var(--border);color:var(--charcoal);}
-.pl-table td:first-child{text-align:left;color:var(--grey);}
-.pl-table tr.total td{font-family:var(--font-d);font-weight:800;color:var(--black);border-bottom:none;border-top:2px solid var(--black);padding-top:0.55rem;}
-.pl-table tr.total td:first-child{color:var(--black);}
-.delta-pos{color:#2f7d4f;font-weight:700;}
-.delta-neg{color:#b0453a;font-weight:700;}
 
-.formula-box{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:0.9rem 1.05rem;margin-top:1.2rem;}
-.formula-box__label{font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--grey);margin-bottom:0.4rem;}
-.formula-box code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.78rem;color:var(--charcoal);line-height:1.75;}
+/* COMPARISON */
+.cmp-wrap{overflow-x:auto;}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;min-width:640px;}
+.cmp th{padding:0.85rem 0.7rem;text-align:center;vertical-align:bottom;border-bottom:2px solid var(--black);}
+.cmp th:first-child{text-align:left;width:31%;}
+.cmp .ch-name{font-family:var(--font-d);font-weight:700;font-size:0.86rem;color:var(--black);display:block;}
+.cmp .ch-sub{font-size:0.68rem;color:var(--grey);font-weight:400;display:block;margin-top:2px;}
+.cmp th.chosen{background:var(--yellow-soft);border-bottom-color:var(--yellow-dark);border-radius:8px 8px 0 0;}
+.cmp th.nul .ch-name{color:var(--grey);}
+.cmp td{padding:0.5rem 0.7rem;text-align:center;font-size:0.85rem;color:var(--charcoal);border-bottom:1px solid var(--border);}
+.cmp td:first-child{text-align:left;color:var(--grey);font-size:0.82rem;}
+.cmp td.chosen{background:var(--yellow-soft);}
+.cmp tr.grp td{background:var(--black);color:var(--yellow);font-family:var(--font-b);font-size:0.64rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;padding:0.4rem 0.7rem;border-bottom:none;}
+.cmp tr.grp td:first-child{color:var(--yellow);}
+.cmp tr.bigrow td{font-family:var(--font-d);font-weight:800;font-size:1rem;color:var(--black);border-top:2px solid var(--black);border-bottom:none;padding-top:0.6rem;}
+.cmp tr.bigrow td:first-child{color:var(--black);font-size:0.85rem;}
+.cmp tr.bigrow td.chosen{color:var(--yellow-dark);}
+.cmp .pill{display:inline-block;font-size:0.58rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;background:var(--yellow);color:var(--black);border-radius:999px;padding:1px 7px;margin-top:4px;}
+.cmp .pill--nul{background:var(--light-2);color:var(--grey);}
+.cmp .best{color:#2f7d4f;font-weight:700;}
+.nul-note{background:var(--cream);border:1px solid var(--border);border-left:3px solid var(--grey);border-radius:0 8px 8px 0;padding:0.85rem 1.1rem;font-size:0.82rem;color:var(--charcoal);line-height:1.6;margin-top:1rem;}
+.cmp-legend{font-size:0.74rem;color:var(--grey);margin-top:0.8rem;line-height:1.55;}
 
-.insight{background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.3rem;margin-top:1.25rem;}
-.insight-header{display:flex;align-items:center;gap:0.5rem;font-family:var(--font-d);font-weight:700;font-size:0.88rem;color:var(--black);margin-bottom:0.5rem;}
-.insight p{font-size:0.85rem;color:var(--charcoal);line-height:1.6;}
-.source-note{font-size:0.72rem;color:var(--grey);margin-top:0.6rem;}
+.pl{width:100%;border-collapse:collapse;}
+.pl th{font-family:var(--font-b);font-size:0.66rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--grey);text-align:right;padding:0.4rem 0.45rem;border-bottom:1px solid var(--border);}
+.pl th:first-child{text-align:left;}
+.pl td{font-size:0.83rem;padding:0.42rem 0.45rem;text-align:right;border-bottom:1px solid var(--border);color:var(--charcoal);}
+.pl td:first-child{text-align:left;color:var(--grey);}
+.pl tr.total td{font-family:var(--font-d);font-weight:800;color:var(--black);border-bottom:none;border-top:2px solid var(--black);padding-top:0.55rem;}
+.pl tr.total td:first-child{color:var(--black);}
+.dpos{color:#2f7d4f;font-weight:700;}
+.dneg{color:#b0453a;font-weight:700;}
 
-.warn{background:rgba(176,69,58,0.07);border:1px solid rgba(176,69,58,0.25);border-left:3px solid var(--nonprod);border-radius:0 8px 8px 0;padding:0.75rem 1rem;margin-top:0.9rem;font-size:0.79rem;color:var(--charcoal);line-height:1.55;}
+.fbox{background:var(--cream);border:1px solid var(--border);border-radius:8px;padding:0.85rem 1rem;margin-top:1.1rem;}
+.fbox__l{font-size:0.66rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--grey);margin-bottom:0.4rem;}
+.fbox code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.76rem;color:var(--charcoal);line-height:1.75;}
+.insight{background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:1.05rem 1.25rem;margin-top:1.2rem;}
+.insight-h{display:flex;align-items:center;gap:0.5rem;font-family:var(--font-d);font-weight:700;font-size:0.86rem;color:var(--black);margin-bottom:0.45rem;}
+.insight p{font-size:0.84rem;color:var(--charcoal);line-height:1.6;}
+.warn{background:rgba(176,69,58,0.07);border:1px solid rgba(176,69,58,0.25);border-left:3px solid var(--nonprod);border-radius:0 8px 8px 0;padding:0.75rem 1rem;margin-top:0.8rem;font-size:0.79rem;color:var(--charcoal);line-height:1.55;}
 .warn.hidden{display:none;}
+.empty-note{background:var(--cream);border:1px dashed var(--border);border-radius:8px;padding:1rem 1.2rem;font-size:0.84rem;color:var(--grey);text-align:center;}
 
-.banner{background:var(--yellow);border-radius:12px;padding:2.4rem;text-align:center;}
-.banner h2{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;margin-bottom:0.8rem;}
-.banner p{max-width:64ch;margin:0 auto 1rem;color:var(--charcoal);font-size:0.98rem;}
-.banner cite{display:block;font-style:normal;font-size:0.75rem;color:rgba(13,13,13,0.6);margin-bottom:1.4rem;}
-
-.edu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2.5rem;}
-.edu-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:1.5rem;}
-.edu-card .num{width:32px;height:32px;border-radius:50%;background:var(--black);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;font-size:0.9rem;margin-bottom:0.9rem;}
-.edu-card h3{font-size:1rem;font-weight:700;margin-bottom:0.5rem;}
-.edu-card p{font-size:0.85rem;color:var(--grey);line-height:1.6;}
-
-.bma-strip{background:var(--dark);border:1px solid var(--mid);border-radius:10px;padding:1.1rem 1.4rem;display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;margin-top:2.5rem;}
-.bma-strip__text{display:flex;align-items:center;gap:0.8rem;}
-.bma-strip__text strong{display:block;color:var(--white);font-family:var(--font-d);font-weight:700;font-size:0.92rem;}
-.bma-strip__text span{display:block;color:var(--grey);font-size:0.78rem;margin-top:2px;}
-
-
-.ob-overlay{position:fixed;inset:0;background:rgba(13,13,13,0.72);z-index:1000;display:none;align-items:center;justify-content:center;padding:1.5rem;}
-.ob-overlay.open{display:flex;}
-.ob-modal{background:var(--white);border-radius:14px;max-width:580px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:var(--shadow-lg);}
-.ob-modal__head{padding:1.75rem 1.75rem 0;}
-.ob-dots{display:flex;gap:6px;margin-bottom:1.1rem;}
-.ob-dot{width:26px;height:4px;border-radius:2px;background:var(--border);cursor:pointer;transition:background var(--trans);}
-.ob-dot.active{background:var(--yellow-dark);}
-.ob-modal__body{padding:0 1.75rem 1.75rem;}
-.ob-step{display:none;}
-.ob-step.active{display:block;}
-.ob-step h3{font-size:1.3rem;font-weight:800;margin-bottom:0.8rem;line-height:1.25;}
-.ob-step p{font-size:0.9rem;color:var(--charcoal);line-height:1.65;margin-bottom:0.8rem;}
-.ob-eg{background:var(--cream);border-left:3px solid var(--yellow);border-radius:0 8px 8px 0;padding:0.85rem 1.1rem;font-size:0.83rem;color:var(--charcoal);margin-top:0.6rem;}
-.ob-modal__foot{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.75rem 1.6rem;border-top:1px solid var(--border);}
-.ob-skip{font-size:0.8rem;color:var(--grey);text-decoration:underline;cursor:pointer;background:none;border:none;font-family:var(--font-b);}
-.ob-nav{display:flex;gap:0.6rem;}
-.ob-reopen{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--black);color:var(--yellow);border:1px solid var(--mid);border-radius:999px;padding:0.7rem 1.1rem;font-family:var(--font-d);font-size:0.8rem;font-weight:700;display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;box-shadow:var(--shadow-md);z-index:90;}
 .toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--black);color:var(--white);font-size:0.82rem;padding:0.7rem 1.2rem;border-radius:8px;box-shadow:var(--shadow-md);opacity:0;pointer-events:none;transition:opacity var(--trans),transform var(--trans);z-index:200;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
 .ka-footer{background:var(--black);border-top:3px solid var(--yellow);color:var(--grey-light);}
-.ka-footer__top{max-width:1200px;margin:0 auto;padding:3.5rem 2rem 2.5rem;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:3rem;}
+.ka-footer__top{max-width:1200px;margin:0 auto;padding:3rem 2rem 2rem;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:3rem;}
 .ka-footer__logo{display:flex;align-items:center;gap:0.65rem;text-decoration:none;margin-bottom:1rem;}
-.ka-footer__logo img{width:38px;height:38px;border-radius:50%;border:2px solid var(--yellow);}
+.ka-footer__logo img{width:36px;height:36px;border-radius:50%;border:2px solid var(--yellow);}
 .ka-footer__logo-name{font-family:var(--font-d);font-weight:800;color:var(--white);font-size:1rem;}
 .ka-footer__logo-name span{color:var(--yellow);}
-.ka-footer__desc{font-size:0.85rem;color:var(--grey);line-height:1.6;max-width:34ch;}
-.ka-footer__cert{display:inline-flex;align-items:center;gap:0.5rem;background:var(--yellow-soft);border:1px solid var(--yellow-border);border-radius:8px;padding:0.6rem 0.9rem;margin-top:1.5rem;font-size:0.75rem;color:var(--grey-light);}
+.ka-footer__desc{font-size:0.84rem;color:var(--grey);line-height:1.6;max-width:34ch;}
+.ka-footer__cert{display:inline-flex;align-items:center;gap:0.5rem;background:var(--yellow-soft);border:1px solid var(--yellow-border);border-radius:8px;padding:0.55rem 0.85rem;margin-top:1.3rem;font-size:0.74rem;color:var(--grey-light);}
 .ka-footer__cert strong{color:var(--yellow);font-weight:600;}
-.ka-footer__col h4{font-family:var(--font-d);font-size:0.82rem;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:1rem;}
-.ka-footer__col ul{list-style:none;display:flex;flex-direction:column;gap:0.55rem;}
-.ka-footer__col ul li a{font-size:0.84rem;color:var(--grey);text-decoration:none;transition:color var(--trans);}
+.ka-footer__col h4{font-family:var(--font-d);font-size:0.8rem;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.9rem;}
+.ka-footer__col ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem;}
+.ka-footer__col ul li a{font-size:0.83rem;color:var(--grey);text-decoration:none;}
 .ka-footer__col ul li a:hover{color:var(--white);}
-.ka-footer__bottom{max-width:1200px;margin:0 auto;padding:1.2rem 2rem;border-top:1px solid var(--mid);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
-.ka-footer__copy{font-size:0.78rem;color:var(--grey);}
+.ka-footer__bottom{max-width:1200px;margin:0 auto;padding:1.1rem 2rem;border-top:1px solid var(--mid);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.ka-footer__copy{font-size:0.77rem;color:var(--grey);}
 
-@media (max-width:900px){
-  .calc-grid,.edu-grid{grid-template-columns:1fr;}
-  .ka-footer__top{grid-template-columns:1fr 1fr;gap:2rem;}
+@media (max-width:960px){
+  .ws-grid{grid-template-columns:1fr;}
+  .pstep__lbl{display:none;}
 }
 @media (max-width:680px){
-  .section{padding:3.5rem 0;}
-  .ka-header__cta{display:none;}
+  .fgrid{grid-template-columns:1fr;}
+  .wcard{padding:1.5rem;}
   .ka-footer__top{grid-template-columns:1fr;}
-  .banner{padding:2rem 1.4rem;}
-  .row-2{grid-template-columns:1fr;}
+  .container{padding:0 1.25rem;}
 }
 </style>
 </head>
@@ -209,226 +230,419 @@ input[type=number]:focus{outline:2px solid var(--yellow);outline-offset:1px;bord
       <img src="https://firebasestorage.googleapis.com/v0/b/image-upload-ka.firebasestorage.app/o/Default%2Flogo_round.png?alt=media&token=5da7babb-b626-4f31-83b6-2075fa0be3bf" alt="Kaizen Academy Logo" />
       <div class="ka-logo__text">
         <span class="ka-logo__name">Kaizen <span>Academy</span></span>
-        <span class="ka-logo__tagline">Lean Accounting — Capacity to Cash</span>
+        <span class="ka-logo__tagline">Capacity to Cash</span>
       </div>
     </a>
-    <a href="https://maskell.com/certification-program/" target="_blank" rel="noopener" class="ka-header__cta">BMA Certification ↗</a>
+    <div class="hdr-actions">
+      <button class="hdr-btn" onclick="loadExample()"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V4.5a2 2 0 0 1 2-2h9l5 5v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg>Example</button>
+      <button class="hdr-btn" onclick="saveModel()"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save</button>
+      <button class="hdr-btn" onclick="clearAll()"><svg class="icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Clear</button>
+    </div>
   </div>
 </header>
 
-<section class="hero">
-  <div class="container hero__inner">
-    <div class="eyebrow eyebrow--dark">
-      <svg class="icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-      Capacity Decision Tool
+<div class="progress" id="progress">
+  <div class="progress__inner" id="progressInner"></div>
+</div>
+
+<!-- ══════════ WIZARD ══════════ -->
+<div class="wiz" id="wiz">
+  <div class="container narrow">
+
+    <!-- STEP 1 — ORIENTATION -->
+    <div class="wstep active" data-w="1">
+      <div class="wcard">
+        <div class="wkicker">Step 1 of 6 · Orientation</div>
+        <h2>Improvement creates capacity. Capacity only becomes cash when you decide what to do with it.</h2>
+        <p class="wintro">When a kaizen event removes waste, the people and machines that used to absorb that waste are freed up. Nothing appears on the P&amp;L at that moment — the resources are still there and still being paid for. This tool walks you through the decision that turns those freed hours into a financial result.</p>
+
+        <div class="sub-h">What you'll be asked for</div>
+        <div class="calcbox" style="background:var(--white);border-color:var(--border);">
+          <div class="calcbox__row"><span class="cl"><strong>1.</strong>&nbsp;Your value stream's current monthly figures</span><span class="chip">3 numbers</span></div>
+          <div class="calcbox__row"><span class="cl"><strong>2.</strong>&nbsp;How your capacity is used, before and after</span><span class="chip">4 numbers</span></div>
+          <div class="calcbox__row"><span class="cl"><strong>3.</strong>&nbsp;What the improvement freed up, in hours</span><span class="chip">4 numbers</span></div>
+          <div class="calcbox__row"><span class="cl"><strong>4.</strong>&nbsp;Which path you'll take with that capacity</span><span class="chip">A decision</span></div>
+        </div>
+
+        <div class="note-yellow" style="margin-top:1.5rem;">
+          <strong>A note on the two paths.</strong> Freed capacity can be redeployed — moved to other value streams, used to absorb growth elsewhere, or used to stop buying overtime and contract labour — or it can be filled with new volume in this value stream. Redeployment reduces this value stream's cost; growth increases its revenue. Neither path requires making anyone redundant, and lean's respect-for-people principle argues strongly against treating it that way.
+        </div>
+
+        <div class="eg">
+          <div class="eg__h">Working example available</div>
+          <p>The tool starts empty so it's clear what's yours to enter. If you'd rather see it working first, load a worked electronics-assembly example from the header and step through with those figures.</p>
+        </div>
+
+        <div class="wnav">
+          <span></span>
+          <button class="btn btn--primary" onclick="goStep(2)">Start →</button>
+        </div>
+      </div>
     </div>
-    <h1>Your kaizen freed up hours. <em>Now decide what they're worth.</em></h1>
-    <p class="lead">Improvement releases people-hours and machine-hours. Those hours only become money when someone decides what to do with them — grow volume into the capacity, or take the resources out. This tool works both paths through in hours and dollars, and shows you the income statement either way.</p>
-    <div class="hero__actions">
-      <a href="#calculator" class="btn btn--primary">Start Calculating →</a>
-      <button class="btn btn--outline-light" onclick="openOB()">How This Works</button>
+
+    <!-- STEP 2 — VALUE STREAM -->
+    <div class="wstep" data-w="2">
+      <div class="wcard">
+        <div class="wkicker">Step 2 of 6 · Your value stream today</div>
+        <h2>What does this value stream cost and earn each month?</h2>
+        <p class="wintro">Use your current monthly figures for the value stream you improved — not the whole plant, and not a product-level standard cost.</p>
+
+        <div class="legend">
+          <span><i class="i-in"></i>You enter this</span>
+          <span><i class="i-calc"></i>Calculated for you</span>
+        </div>
+
+        <div class="field">
+          <div class="field__top"><label for="revenue">Monthly revenue ($)</label><button class="defbtn" onclick="toggleDef('d-rev')">?</button></div>
+          <div class="defbox" id="d-rev">Everything this value stream sold in the month, at the price customers actually paid.<em>Example: 2,154 controllers shipped at $600 each = $1,292,400.</em></div>
+          <input type="number" id="revenue" placeholder="0" oninput="calc()" />
+        </div>
+
+        <div class="field">
+          <div class="field__top"><label for="material">Monthly material costs ($)</label><button class="defbtn" onclick="toggleDef('d-mat')">?</button></div>
+          <div class="defbox" id="d-mat">The cost of materials purchased into the value stream. This is your main <strong>variable cost</strong> — it rises and falls with volume.<em>Because it moves with volume rather than with capacity, freeing capacity does not reduce it.</em></div>
+          <input type="number" id="material" placeholder="0" oninput="calc()" />
+        </div>
+
+        <div class="field">
+          <div class="field__top"><label for="conversion">Monthly conversion costs ($)</label><button class="defbtn" onclick="toggleDef('d-con')">?</button></div>
+          <div class="defbox" id="d-con"><strong>Conversion cost</strong> is everything spent turning materials into finished product — value stream labour including benefits, machine costs, facilities and support. Largely fixed in the short term.<em>This is the cost that changes when capacity is redeployed.</em></div>
+          <input type="number" id="conversion" placeholder="0" oninput="calc()" />
+        </div>
+
+        <div class="calcbox">
+          <div class="calcbox__row"><span class="cl">Contribution margin <span class="chip">Calculated</span></span><span class="cv" id="c-cm">—</span></div>
+          <div class="calcbox__row hi"><span class="cl">Value stream profit <span class="chip">Calculated</span></span><span class="cv" id="c-profit">—</span></div>
+        </div>
+
+        <div class="wnav">
+          <button class="btn btn--outline btn--sm" onclick="goStep(1)">Back</button>
+          <button class="btn btn--primary" onclick="goStep(3)">Next →</button>
+        </div>
+      </div>
     </div>
-    <p style="margin-top:2rem;font-size:0.78rem;color:var(--grey);">Method follows <em>Practical Lean Accounting</em> (Maskell &amp; Baggaley, 2nd ed.), Ch.4.</p>
+
+    <!-- STEP 3 — CAPACITY PICTURE -->
+    <div class="wstep" data-w="3">
+      <div class="wcard">
+        <div class="wkicker">Step 3 of 6 · The capacity picture</div>
+        <h2>How is your capacity actually being used?</h2>
+        <p class="wintro">Capacity splits three ways. Understanding the split is what makes freed capacity visible — improvement usually moves time out of nonproductive and into available.</p>
+
+        <div class="eg">
+          <div class="eg__h">The three categories</div>
+          <p><strong>Productive</strong> — time spent creating value the customer pays for. Actual processing.<br />
+          <strong>Nonproductive</strong> — time consumed by waste: setup, rework, waiting, moving, inspection.<br />
+          <strong>Available</strong> — time not being used at all. This is your free capacity.</p>
+        </div>
+
+        <div class="note-yellow">
+          Enter these as percentages of total available time. They should each total 100 or less — the <strong>available</strong> figure is worked out for you as the remainder. If you don't have measured figures, reasonable estimates are fine; this section shapes the picture rather than the money.
+        </div>
+
+        <div class="sub-h">Before the improvement</div>
+        <div class="fgrid">
+          <div class="field">
+            <div class="field__top"><label for="cur-prod">Productive %</label></div>
+            <input type="number" id="cur-prod" placeholder="0" oninput="calc()" />
+          </div>
+          <div class="field">
+            <div class="field__top"><label for="cur-nonprod">Nonproductive %</label></div>
+            <input type="number" id="cur-nonprod" placeholder="0" oninput="calc()" />
+          </div>
+        </div>
+        <div class="calcbox" style="margin-bottom:0.6rem;">
+          <div class="calcbox__row hi"><span class="cl">Available before <span class="chip">Calculated</span></span><span class="cv" id="c-cur-avail">—</span></div>
+        </div>
+
+        <div class="sub-h">After the improvement</div>
+        <div class="fgrid">
+          <div class="field">
+            <div class="field__top"><label for="fut-prod">Productive %</label></div>
+            <input type="number" id="fut-prod" placeholder="0" oninput="calc()" />
+          </div>
+          <div class="field">
+            <div class="field__top"><label for="fut-nonprod">Nonproductive %</label></div>
+            <input type="number" id="fut-nonprod" placeholder="0" oninput="calc()" />
+          </div>
+        </div>
+        <div class="calcbox">
+          <div class="calcbox__row hi"><span class="cl">Available after <span class="chip">Calculated</span></span><span class="cv" id="c-fut-avail">—</span></div>
+        </div>
+        <div class="warn hidden" id="w-cap"></div>
+
+        <div class="wnav">
+          <button class="btn btn--outline btn--sm" onclick="goStep(2)">Back</button>
+          <button class="btn btn--primary" onclick="goStep(4)">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4 — FREED CAPACITY -->
+    <div class="wstep" data-w="4">
+      <div class="wcard">
+        <div class="wkicker">Step 4 of 6 · What the improvement freed</div>
+        <h2>Convert freed time into equivalent people</h2>
+        <p class="wintro">Capacity is measured in hours — the people-hours and machine-hours available to you. Turning those hours into equivalent people is what makes the financial decision possible.</p>
+
+        <div class="field">
+          <div class="field__top"><label for="freed-hours">Freed people-hours per month</label><button class="defbtn" onclick="toggleDef('d-fh')">?</button></div>
+          <div class="defbox" id="d-fh">The total hours of people's time the improvement released across the value stream, in a month.<em>Example: a changeover reduction saving 30 minutes across 12 changeovers a day, 21 days a month, plus rework removed — added up in hours.</em></div>
+          <input type="number" id="freed-hours" placeholder="0" oninput="calc()" />
+        </div>
+
+        <div class="field">
+          <div class="field__top"><label for="hours-per-person">Available hours per person per month</label><button class="defbtn" onclick="toggleDef('d-hpp')">?</button></div>
+          <div class="defbox" id="d-hpp">The hours one person is actually available to work in a month, after holidays, breaks and planned absence.<em>Commonly between 140 and 160. The worked example uses 150.</em></div>
+          <input type="number" id="hours-per-person" placeholder="0" oninput="calc()" />
+        </div>
+
+        <div class="field">
+          <div class="field__top"><label for="cost-per-person">Cost per employee per month ($)</label><button class="defbtn" onclick="toggleDef('d-cpp')">?</button></div>
+          <div class="defbox" id="d-cpp">Fully loaded monthly cost of one value stream employee — wages plus benefits, payroll taxes and anything else that leaves with the role.<em>Take total value stream labour cost and divide by headcount.</em></div>
+          <input type="number" id="cost-per-person" placeholder="0" oninput="calc()" />
+        </div>
+
+        <div class="field">
+          <div class="field__top"><label for="freed-machine-hours">Freed machine-hours per month <span style="font-weight:400;color:var(--grey);font-size:0.78rem;">(optional)</span></label></div>
+          <input type="number" id="freed-machine-hours" placeholder="0" oninput="calc()" />
+          <span class="fhint">Recorded for the capacity picture. It doesn't change the money unless you also remove a machine cost later.</span>
+        </div>
+
+        <div class="calcbox">
+          <div class="calcbox__row hi"><span class="cl">Equivalent people freed <span class="chip">Calculated</span></span><span class="cv" id="c-equiv">—</span></div>
+          <div class="calcbox__row"><span class="cl">Value of that time per month <span class="chip">Calculated</span></span><span class="cv" id="c-equiv-val">—</span></div>
+        </div>
+        <span class="fhint" style="margin-top:0.6rem;">This is a ceiling, not a saving. It tells you how much capacity is available to act on — what you actually do with it comes next.</span>
+
+        <div class="wnav">
+          <button class="btn btn--outline btn--sm" onclick="goStep(3)">Back</button>
+          <button class="btn btn--primary" onclick="goStep(5)">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5 — CHOOSE PATH -->
+    <div class="wstep" data-w="5">
+      <div class="wcard">
+        <div class="wkicker">Step 5 of 6 · The decision</div>
+        <h2>What will you do with the freed capacity?</h2>
+        <p class="wintro">This is the decision that converts an operational result into a financial one. There's no third option where the resources stay, sales stay flat, and the improvement still shows up on the P&amp;L.</p>
+
+        <div class="paths">
+          <div class="path" id="path-redeploy" onclick="selectPath('redeploy')">
+            <div class="path__t"><span class="path__n">A</span>Redeploy the capacity</div>
+            <div class="path__d">The freed people and machine time move out of this value stream, so its conversion cost falls. Revenue stays where it is.</div>
+            <div class="path__ex"><strong>In practice:</strong> people transfer to other value streams that are growing, take on work currently outsourced, backfill natural attrition instead of hiring, or replace overtime and agency labour.</div>
+          </div>
+          <div class="path" id="path-grow" onclick="selectPath('grow')">
+            <div class="path__t"><span class="path__n">B</span>Grow this value stream</div>
+            <div class="path__d">Fill the freed capacity with additional volume. Because the people and machines are already paid for, only materials rise.</div>
+            <div class="path__ex"><strong>In practice:</strong> win more work, bring outsourced volume back in-house, or take on a product line the value stream couldn't previously absorb.</div>
+          </div>
+          <div class="path" id="path-both" onclick="selectPath('both')">
+            <div class="path__t"><span class="path__n">C</span>Both</div>
+            <div class="path__d">Grow into part of the capacity and redeploy the rest. This is what most companies actually do.</div>
+            <div class="path__ex"><strong>In practice:</strong> take on the volume the market will bear now, and move the capacity you can't fill to where it's needed.</div>
+          </div>
+        </div>
+
+        <div class="note-yellow" style="margin-top:1.5rem;">
+          Growth usually returns considerably more than redeployment, because new volume through existing capacity carries no additional labour cost. Redeployment is often the only visible option to managers — it's worth testing growth before settling for it.
+        </div>
+
+        <div class="wnav">
+          <button class="btn btn--outline btn--sm" onclick="goStep(4)">Back</button>
+          <button class="btn btn--primary" id="btn-to-6" onclick="goStep(6)" disabled>Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6 — PATH DETAIL -->
+    <div class="wstep" data-w="6">
+      <div class="wcard">
+        <div class="wkicker">Step 6 of 6 · The detail</div>
+        <h2 id="s6-title">Fill in your chosen path</h2>
+        <p class="wintro" id="s6-intro"></p>
+
+        <div id="blk-redeploy">
+          <div class="sub-h">Redeployment</div>
+          <div class="field">
+            <div class="field__top"><label for="redeploy-people">Equivalent people moving out of this value stream</label><button class="defbtn" onclick="toggleDef('d-rp')">?</button></div>
+            <div class="defbox" id="d-rp">How many equivalent people will genuinely leave this value stream's cost base — transferred elsewhere, replacing contract labour, or absorbed by attrition.<em>Enter what will actually happen, not the theoretical maximum. Roles move as whole people, so this is usually less than the equivalent figure calculated earlier.</em></div>
+            <input type="number" id="redeploy-people" step="0.5" placeholder="0" oninput="calc()" />
+            <span class="fhint" id="hint-rp">Freed capacity gives you a ceiling of —</span>
+          </div>
+          <div class="field">
+            <div class="field__top"><label for="other-cost-removed">Other monthly cost removed ($) <span style="font-weight:400;color:var(--grey);font-size:0.78rem;">(optional)</span></label></div>
+            <input type="number" id="other-cost-removed" placeholder="0" oninput="calc()" />
+            <span class="fhint">Machines redeployed or sold, space given up, contracts ended.</span>
+          </div>
+          <div class="warn hidden" id="w-rp"></div>
+        </div>
+
+        <div id="blk-grow">
+          <div class="sub-h">What limits your growth</div>
+          <div class="eg">
+            <div class="eg__h">Bottleneck</div>
+            <p>Extra volume is capped by whichever resource has the least capacity left — not by the average across the value stream. A value stream showing 50% available overall can still be limited by a single machine.</p>
+          </div>
+          <div class="fgrid">
+            <div class="field">
+              <div class="field__top"><label for="bn-hours">Available hours per month at the bottleneck</label></div>
+              <input type="number" id="bn-hours" placeholder="0" oninput="calc()" />
+            </div>
+            <div class="field">
+              <div class="field__top"><label for="bn-cycle">Cycle time (seconds per piece)</label><button class="defbtn" onclick="toggleDef('d-ct')">?</button></div>
+              <div class="defbox" id="d-ct"><strong>Cycle time</strong> is how often the bottleneck completes one piece — measured, not standard.<em>Example: an SMT machine completing a board every 77 seconds.</em></div>
+              <input type="number" id="bn-cycle" placeholder="0" oninput="calc()" />
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__top"><label for="pieces-per-unit">Pieces per finished unit</label></div>
+            <input type="number" id="pieces-per-unit" step="0.05" placeholder="1" oninput="calc()" />
+            <span class="fhint">Use 1 if the bottleneck produces finished units directly. The worked example uses 1.75 boards per controller.</span>
+          </div>
+          <div class="calcbox">
+            <div class="calcbox__row"><span class="cl">Bottleneck capacity, pieces <span class="chip">Calculated</span></span><span class="cv" id="c-bn-pieces">—</span></div>
+            <div class="calcbox__row hi"><span class="cl">Maximum additional units <span class="chip">Calculated</span></span><span class="cv" id="c-bn-units">—</span></div>
+          </div>
+
+          <div class="sub-h">Planned growth</div>
+          <div class="field">
+            <div class="field__top"><label for="add-units">Additional units per month</label></div>
+            <input type="number" id="add-units" placeholder="0" oninput="calc()" />
+          </div>
+          <div class="fgrid">
+            <div class="field">
+              <div class="field__top"><label for="rev-unit">Revenue per unit ($)</label></div>
+              <input type="number" id="rev-unit" placeholder="0" oninput="calc()" />
+            </div>
+            <div class="field">
+              <div class="field__top"><label for="mat-unit">Material per unit ($)</label></div>
+              <input type="number" id="mat-unit" placeholder="0" oninput="calc()" />
+            </div>
+          </div>
+          <div class="field">
+            <div class="field__top"><label for="other-rev">Other added monthly revenue ($) <span style="font-weight:400;color:var(--grey);font-size:0.78rem;">(optional)</span></label></div>
+            <input type="number" id="other-rev" placeholder="0" oninput="calc()" />
+            <span class="fhint">Subleasing freed floor space, selling excess capacity to another business.</span>
+          </div>
+          <div class="warn hidden" id="w-gr"></div>
+        </div>
+
+        <div class="wnav">
+          <button class="btn btn--outline btn--sm" onclick="goStep(5)">Back</button>
+          <button class="btn btn--primary" onclick="finishWizard()">See Results →</button>
+        </div>
+      </div>
+    </div>
+
   </div>
-</section>
+</div>
 
-<section class="section section--light" id="calculator">
+<!-- ══════════ WORKSPACE ══════════ -->
+<div class="ws" id="ws">
   <div class="container">
-    <div class="eyebrow eyebrow--light">Interactive Calculator</div>
-    <h2 style="font-size:clamp(1.8rem,3.2vw,2.4rem);margin:0.9rem 0 0.6rem;">Where should freed capacity go?</h2>
-    <p style="max-width:62ch;color:var(--charcoal);font-size:0.98rem;margin-bottom:2.5rem;">Capacity is measured in people-hours and machine-hours. The figures loaded below are a worked electronics-assembly example — replace them with your own value stream numbers.</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.8rem;">
+      <div>
+        <h2 style="font-size:clamp(1.6rem,3vw,2.1rem);">Your capacity decision</h2>
+        <p style="font-size:0.92rem;color:var(--charcoal);max-width:58ch;margin-top:0.4rem;">Every figure stays editable. Change anything on the left and the numbers update immediately.</p>
+      </div>
+      <button class="btn btn--outline btn--sm" onclick="reopenWizard()">Back to the guided steps</button>
+    </div>
 
-    <div class="calc-grid">
+    <div class="ws-grid">
       <!-- INPUTS -->
       <div>
         <div class="card">
           <div class="card-title">
-            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
-            Baseline Value Stream
-            <span class="toolbar">
-              <button class="tool-btn" onclick="saveModel()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Save</button>
-              <button class="tool-btn" onclick="resetModel()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
-            </span>
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
+            Value stream
           </div>
-          <div class="hint" style="margin:-0.6rem 0 1rem;">Your future-state monthly figures, after the lean improvement but before deciding what to do with the freed capacity.</div>
-          <div class="input-group">
-            <label for="revenue">Monthly Revenue ($)</label>
-            <input type="number" id="revenue" value="1292640" oninput="calc()" />
-          </div>
-          <div class="row-2">
-            <div class="input-group">
-              <label for="material">Material Costs ($)</label>
-              <input type="number" id="material" value="477160" oninput="calc()" />
-            </div>
-            <div class="input-group">
-              <label for="conversion">Conversion Costs ($)</label>
-              <input type="number" id="conversion" value="181416" oninput="calc()" />
-            </div>
-          </div>
-          <div class="derived">
-            <div class="d-row"><span>Contribution margin</span><strong id="d-cm">$815,480</strong></div>
-            <div class="d-row d-row--hi"><span>Value stream profit</span><strong id="d-profit">$634,064</strong></div>
-          </div>
+          <div id="mirror-vs"></div>
         </div>
-
         <div class="card">
           <div class="card-title">
-            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Freed Capacity — in Hours
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Freed capacity
           </div>
-          <div class="row-2">
-            <div class="input-group">
-              <label for="freed-hours">Freed People-Hours / Month</label>
-              <input type="number" id="freed-hours" value="2625" oninput="calc()" />
-            </div>
-            <div class="input-group">
-              <label for="hours-per-person">Available Hours per Person</label>
-              <input type="number" id="hours-per-person" value="150" oninput="calc()" />
-            </div>
-          </div>
-          <div class="row-2">
-            <div class="input-group">
-              <label for="cost-per-person">Cost per Employee / Month ($)</label>
-              <input type="number" id="cost-per-person" value="2135" oninput="calc()" />
-              <span class="hint">Including benefits.</span>
-            </div>
-            <div class="input-group">
-              <label for="freed-machine-hours">Freed Machine-Hours / Month</label>
-              <input type="number" id="freed-machine-hours" value="184" oninput="calc()" />
-            </div>
-          </div>
-          <div class="derived">
-            <div class="d-row d-row--hi"><span>Equivalent people freed</span><strong id="d-equiv">17.5 people</strong></div>
-          </div>
-
-          <div class="sub-head">Capacity Categories — % of total time</div>
-          <div class="row-2">
-            <div class="input-group">
-              <label for="cur-prod">Current: Productive %</label>
-              <input type="number" id="cur-prod" value="19" oninput="calc()" />
-            </div>
-            <div class="input-group">
-              <label for="cur-nonprod">Current: Nonproductive %</label>
-              <input type="number" id="cur-nonprod" value="59" oninput="calc()" />
-            </div>
-          </div>
-          <div class="row-2">
-            <div class="input-group">
-              <label for="fut-prod">Future: Productive %</label>
-              <input type="number" id="fut-prod" value="16" oninput="calc()" />
-            </div>
-            <div class="input-group">
-              <label for="fut-nonprod">Future: Nonproductive %</label>
-              <input type="number" id="fut-nonprod" value="31" oninput="calc()" />
-            </div>
-          </div>
-          <span class="hint">Available % is calculated as the remainder. These three categories are the capacity block of the box score.</span>
+          <div id="mirror-cap"></div>
         </div>
-
         <div class="card">
           <div class="card-title">
-            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
-            Choose Your Alternative
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+            Your path
+            <span class="rt"><button class="tool-btn" onclick="goStep(5);reopenWizard();">Change</button></span>
           </div>
-
-          <div class="scenario-card selected" id="sc-eliminate" onclick="selectScenario('eliminate')">
-            <div class="scenario-card__title"><span class="sc-num">1</span>Eliminate the resources</div>
-            <div class="scenario-card__desc">Reduce the workforce or dispose of machines, cutting conversion costs. Sales stay flat.</div>
-          </div>
-          <div class="panel" id="p-eliminate">
-            <div class="input-group">
-              <label for="elim-people">People Actually Eliminated</label>
-              <input type="number" id="elim-people" value="17.5" step="0.5" oninput="calc()" />
-              <span class="hint">Whole people, not a percentage. You can rarely remove a fraction of a role — enter what you'd genuinely act on.</span>
-            </div>
-            <div class="input-group">
-              <label for="elim-other">Other Cost Removed / Month ($)</label>
-              <input type="number" id="elim-other" value="0" oninput="calc()" />
-              <span class="hint">Machines sold, leases ended, space given up.</span>
-            </div>
-            <div class="warn hidden" id="warn-elim"></div>
-          </div>
-
-          <div class="scenario-card" id="sc-grow" onclick="selectScenario('grow')">
-            <div class="scenario-card__title"><span class="sc-num">2</span>Grow the business</div>
-            <div class="scenario-card__desc">Fill the freed capacity with additional volume. Only materials and other truly variable costs are incurred — the labour is already paid for.</div>
-          </div>
-          <div class="panel hidden" id="p-grow">
-            <div class="sub-head" style="margin-top:0;padding-top:0;border-top:none;">Bottleneck — what limits the growth</div>
-            <div class="row-2">
-              <div class="input-group">
-                <label for="bn-hours">Available Hours at Bottleneck</label>
-                <input type="number" id="bn-hours" value="30" oninput="calc()" />
-              </div>
-              <div class="input-group">
-                <label for="bn-cycle">Cycle Time (seconds/piece)</label>
-                <input type="number" id="bn-cycle" value="77" oninput="calc()" />
-              </div>
-            </div>
-            <div class="input-group">
-              <label for="pieces-per-unit">Pieces per Finished Unit</label>
-              <input type="number" id="pieces-per-unit" value="1.75" step="0.05" oninput="calc()" />
-              <span class="hint">In the ECI example each controller contains 1.75 circuit boards. Use 1 if the bottleneck produces finished units directly.</span>
-            </div>
-            <div class="derived">
-              <div class="d-row"><span>Bottleneck capacity, pieces</span><strong id="d-bn-pieces">1,402</strong></div>
-              <div class="d-row d-row--hi"><span>Maximum additional units</span><strong id="d-bn-units">801</strong></div>
-            </div>
-            <div class="sub-head">Planned growth</div>
-            <div class="input-group">
-              <label for="add-units">Additional Units / Month</label>
-              <input type="number" id="add-units" value="700" oninput="calc()" />
-            </div>
-            <div class="row-2">
-              <div class="input-group">
-                <label for="rev-unit">Revenue per Unit ($)</label>
-                <input type="number" id="rev-unit" value="600" oninput="calc()" />
-              </div>
-              <div class="input-group">
-                <label for="mat-unit">Material per Unit ($)</label>
-                <input type="number" id="mat-unit" value="190" oninput="calc()" />
-              </div>
-            </div>
-            <div class="input-group">
-              <label for="other-rev">Other Added Revenue / Month ($)</label>
-              <input type="number" id="other-rev" value="25500" oninput="calc()" />
-              <span class="hint">Sublease of freed floor space, sale of excess capacity, and similar.</span>
-            </div>
-            <div class="input-group">
-              <label for="grow-elim-people">People Still Eliminated</label>
-              <input type="number" id="grow-elim-people" value="4" step="0.5" oninput="calc()" />
-              <span class="hint">The book allows a combination — ECI grew sales <em>and</em> removed the four people on the second shift.</span>
-            </div>
-            <div class="warn hidden" id="warn-grow"></div>
-          </div>
-
-          <p class="source-note">Practical Lean Accounting, Maskell &amp; Baggaley — Ch.4, p.77–89</p>
+          <div id="mirror-path"></div>
         </div>
       </div>
 
       <!-- RESULTS -->
       <div>
         <div class="result-hero">
-          <div class="result-hero__label" id="result-label">Alternative 1 — Annual Profit Impact</div>
-          <div class="result-hero__value" id="result-value">$448,350</div>
-          <div class="result-hero__sub" id="result-sub">Removing 17.5 people at $2,135 each, annualised.</div>
+          <div class="result-hero__label" id="r-label">Annual impact</div>
+          <div class="result-hero__value" id="r-value">—</div>
+          <div class="result-hero__sub" id="r-sub">Complete the steps to see your result.</div>
         </div>
 
         <div class="card">
-          <div class="cap-viz">
-            <div class="cap-viz-label"><span>Capacity — Current State</span><span id="cap-cur-lbl">22% available</span></div>
-            <div class="cap-bar">
-              <div class="cap-seg cap-seg--p" id="cap-cur-p" style="width:19%;">19%</div>
-              <div class="cap-seg cap-seg--n" id="cap-cur-n" style="width:59%;">59%</div>
-              <div class="cap-seg cap-seg--a" id="cap-cur-a" style="width:22%;">22%</div>
-            </div>
+          <div class="card-title">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><path d="M3 3v18h18"/><path d="M8 17V9M13 17V5M18 17v-5"/></svg>
+            Box score — all paths compared
+          </div>
+          <div class="cmp-wrap">
+            <table class="cmp" id="cmpTable">
+              <thead>
+                <tr>
+                  <th>&nbsp;</th>
+                  <th class="nul" id="h-none"><span class="ch-name">Decide nothing</span><span class="ch-sub">Resources stay, sales flat</span><span class="pill pill--nul">Not an option</span></th>
+                  <th id="h-redeploy"><span class="ch-name">Redeploy</span><span class="ch-sub">Capacity moves out</span></th>
+                  <th id="h-grow"><span class="ch-name">Grow</span><span class="ch-sub">Fill with volume</span></th>
+                  <th id="h-both"><span class="ch-name">Both</span><span class="ch-sub">Grow and redeploy</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="grp"><td colspan="5">Capacity</td></tr>
+                <tr><td>Available capacity used</td><td id="x-cap-none">—</td><td id="x-cap-redeploy">—</td><td id="x-cap-grow">—</td><td id="x-cap-both">—</td></tr>
+                <tr><td>Equivalent people moved out</td><td id="x-ppl-none">—</td><td id="x-ppl-redeploy">—</td><td id="x-ppl-grow">—</td><td id="x-ppl-both">—</td></tr>
+
+                <tr class="grp"><td colspan="5">Financial — monthly</td></tr>
+                <tr><td>Revenue</td><td id="x-rev-none">—</td><td id="x-rev-redeploy">—</td><td id="x-rev-grow">—</td><td id="x-rev-both">—</td></tr>
+                <tr><td>Material costs</td><td id="x-mat-none">—</td><td id="x-mat-redeploy">—</td><td id="x-mat-grow">—</td><td id="x-mat-both">—</td></tr>
+                <tr><td>Conversion costs</td><td id="x-con-none">—</td><td id="x-con-redeploy">—</td><td id="x-con-grow">—</td><td id="x-con-both">—</td></tr>
+                <tr><td>Value stream profit</td><td id="x-pro-none">—</td><td id="x-pro-redeploy">—</td><td id="x-pro-grow">—</td><td id="x-pro-both">—</td></tr>
+
+                <tr class="bigrow"><td>Annual profit impact</td><td id="x-ann-none">—</td><td id="x-ann-redeploy">—</td><td id="x-ann-grow">—</td><td id="x-ann-both">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cmp-legend" id="cmp-legend">Your chosen path is highlighted. The other columns use the same inputs, so you can see what each decision would be worth before committing to it.</p>
+          <div class="nul-note">
+            <strong>Why "decide nothing" is shown.</strong> If the freed capacity is left alone, the resources stay on the payroll and sales stay flat — so the profit line does not move at all, however good the operational result was. It is included here as the outcome to avoid, not as a third alternative.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            Capacity, before and after the improvement
           </div>
           <div class="cap-viz">
-            <div class="cap-viz-label"><span>Capacity — Future State</span><span id="cap-fut-lbl">53% available</span></div>
+            <div class="cap-viz-label"><span>Before</span><span id="cap-cur-lbl">—</span></div>
             <div class="cap-bar">
-              <div class="cap-seg cap-seg--p" id="cap-fut-p" style="width:16%;">16%</div>
-              <div class="cap-seg cap-seg--n" id="cap-fut-n" style="width:31%;">31%</div>
-              <div class="cap-seg cap-seg--a" id="cap-fut-a" style="width:53%;">53%</div>
+              <div class="cap-seg" id="cc-p" style="width:0;background:var(--prod);"></div>
+              <div class="cap-seg" id="cc-n" style="width:0;background:var(--nonprod);"></div>
+              <div class="cap-seg" id="cc-a" style="width:0;background:var(--avail);color:var(--black);"></div>
+            </div>
+          </div>
+          <div class="cap-viz" style="margin-bottom:0;">
+            <div class="cap-viz-label"><span>After</span><span id="cap-fut-lbl">—</span></div>
+            <div class="cap-bar">
+              <div class="cap-seg" id="cf-p" style="width:0;background:var(--prod);"></div>
+              <div class="cap-seg" id="cf-n" style="width:0;background:var(--nonprod);"></div>
+              <div class="cap-seg" id="cf-a" style="width:0;background:var(--avail);color:var(--black);"></div>
             </div>
             <div class="cap-legend">
               <span><i style="background:var(--prod);"></i>Productive</span>
@@ -436,144 +650,22 @@ input[type=number]:focus{outline:2px solid var(--yellow);outline-offset:1px;bord
               <span><i style="background:var(--avail);"></i>Available</span>
             </div>
           </div>
-
-          <div class="sub-head">Value Stream Income Statement</div>
-          <table class="pl-table">
-            <thead><tr><th>&nbsp;</th><th>Baseline</th><th>After</th><th>Change</th></tr></thead>
-            <tbody>
-              <tr><td>Revenue</td><td id="t-rev-b">$1,292,640</td><td id="t-rev-a">$1,292,640</td><td id="t-rev-d">$0</td></tr>
-              <tr><td>Material costs</td><td id="t-mat-b">$477,160</td><td id="t-mat-a">$477,160</td><td id="t-mat-d">$0</td></tr>
-              <tr><td>Conversion costs</td><td id="t-con-b">$181,416</td><td id="t-con-a">$144,053</td><td id="t-con-d">–$37,363</td></tr>
-              <tr class="total"><td>Value stream profit</td><td id="t-pro-b">$634,064</td><td id="t-pro-a">$671,426</td><td id="t-pro-d">$37,363</td></tr>
-            </tbody>
-          </table>
-
-          <div class="formula-box">
-            <div class="formula-box__label">The Calculation</div>
-            <code id="formula-text"></code>
-          </div>
+          <div class="fbox"><div class="fbox__l">How your chosen path was calculated</div><code id="fx">—</code></div>
         </div>
 
-        <div class="insight" id="insight-box">
-          <div class="insight-header">
+        <div class="insight">
+          <div class="insight-h">
             <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-            <span id="insight-title">Why This Works This Way</span>
+            <span id="ins-t">What this means</span>
           </div>
-          <p id="insight-text"></p>
+          <p id="ins-b">Work through the guided steps to see your result explained.</p>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ASSUMPTIONS -->
-<section class="section--white" style="padding:0 0 3.5rem;">
-  <div class="container">
-    <div class="card">
-      <div class="card-title">
-        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-        Assumptions &amp; Methodology
-      </div>
-      <ol style="padding-left:1.2rem;display:flex;flex-direction:column;gap:0.7rem;">
-        <li style="font-size:0.85rem;line-height:1.6;"><strong>Capacity is measured in hours,</strong> not as a share of cost — people-hours and machine-hours available in a period, converted to equivalent people.</li>
-        <li style="font-size:0.85rem;line-height:1.6;"><strong>Elimination is per person,</strong> not proportional. Freed hours indicate what <em>could</em> be removed; you enter what will actually be removed, because a role is rarely divisible.</li>
-        <li style="font-size:0.85rem;line-height:1.6;"><strong>Growth is bottleneck-limited.</strong> Additional volume is capped by the resource with the least available capacity, not by average freed capacity across the value stream.</li>
-        <li style="font-size:0.85rem;line-height:1.6;"><strong>Growth incurs no conversion cost.</strong> Only material and other truly variable costs rise, since the labour is already being paid for.</li>
-        <li style="font-size:0.85rem;line-height:1.6;"><strong>Materials do not fall when capacity is freed.</strong> Material cost moves with volume. Inventory reductions do lower material cost, but that is a separate effect and is not modelled here.</li>
-        <li style="font-size:0.85rem;line-height:1.6;"><strong>Annualised figures</strong> assume the monthly change is sustained across twelve months.</li>
-      </ol>
-      <p style="font-size:0.78rem;color:var(--grey);margin-top:1.1rem;">Method sourced from <em>Practical Lean Accounting</em>, Maskell &amp; Baggaley (2nd ed.), Ch.4, p.77–89.</p>
-    </div>
-  </div>
-</section>
-
-<section class="section--white" style="padding:1rem 0 4rem;">
-  <div class="container">
-    <div class="banner">
-      <h2>Cutting headcount is the obvious move. It's usually the weaker one.</h2>
-      <p>Most managers see only one use for freed capacity: remove the resources. But new volume through an existing value stream carries no additional labour cost, which is why growth typically returns substantially more profit than elimination from the very same improvement.</p>
-      <cite>"Seldom is it more beneficial to reduce the resources that are made available by a Lean initiative, and yet this is the only alternative that far too many company managers see." — Practical Lean Accounting, p.88</cite>
-      <a href="https://maskell.com/certification-program/" target="_blank" rel="noopener" class="btn btn--dark">BMA Certification by Nick Katko ↗</a>
-  </div>
-</section>
-
-<section class="section section--cream">
-  <div class="container">
-    <div class="eyebrow eyebrow--light">Understanding the Method</div>
-    <h2 style="font-size:clamp(1.7rem,3vw,2.2rem);margin:0.9rem 0 0.5rem;">Why the two alternatives behave so differently</h2>
-    <p style="max-width:62ch;color:var(--charcoal);font-size:0.96rem;">Both start from the same freed hours. They diverge because one changes your cost base and the other changes your volume.</p>
-    <div class="edu-grid">
-      <div class="edu-card">
-        <div class="num">1</div>
-        <h3>Eliminate — bounded by whole people</h3>
-        <p>The saving is people removed multiplied by cost per person. Freed hours tell you the ceiling; what you can actually act on is usually less, because you cannot remove part of a role.</p>
-      </div>
-      <div class="edu-card">
-        <div class="num">2</div>
-        <h3>Grow — bounded by the bottleneck</h3>
-        <p>Additional volume is limited by whichever resource has the least available capacity, not by the average. A value stream can show 53% available overall while a single machine caps real growth at a few hundred units.</p>
-      </div>
-      <div class="edu-card">
-        <div class="num">3</div>
-        <h3>Growth wins on the numbers</h3>
-        <p>New volume incurs only material cost, because the labour is already paid for. In the worked example, that difference alone is roughly 38% more profit from the identical improvement.</p>
-      </div>
-    </div>
-    <div class="bma-strip">
-      <div class="bma-strip__text">
-        <svg class="icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffd559" stroke-width="1.8"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
-        <div>
-          <strong>Want the certification behind this framework?</strong>
-          <span>BMA Lean Accounting Certification, taught by Nick Katko — grounded in the same book this tool is built from.</span>
-        </div>
-      </div>
-      <a href="https://maskell.com/certification-program/" target="_blank" rel="noopener" class="btn btn--primary btn--sm">BMA Certification ↗</a>
-    </div>
-  </div>
-</section>
-
-<div class="ob-overlay" id="obOverlay" onclick="if(event.target===this)closeOB()">
-  <div class="ob-modal">
-    <div class="ob-modal__head"><div class="ob-dots" id="obDots"></div></div>
-    <div class="ob-modal__body">
-      <div class="ob-step active" data-step="1">
-        <h3>Capacity is hours, not dollars</h3>
-        <p>Capacity is the ability to do work, and it's counted in the people-hours and machine-hours available to you in a period. A kaizen improvement frees hours. Converting those hours into equivalent people is what turns a shop-floor result into a financial decision.</p>
-        <div class="ob-eg">2,625 freed people-hours, at 150 available hours per person, comes to 17.5 equivalent people.</div>
-      </div>
-      <div class="ob-step" data-step="2">
-        <h3>You have two choices</h3>
-        <p>Grow the business into the freed capacity, or take the resources out. You can do a combination of both, and most companies should. What you cannot do is keep paying for the resources, leave sales flat, and expect the improvement to show up on the P&amp;L.</p>
-        <div class="ob-eg">Until you act, the resources stay on the books and the financial position is unchanged — however good the operational result looks.</div>
-      </div>
-      <div class="ob-step" data-step="3">
-        <h3>Elimination happens in whole people</h3>
-        <p>Freed hours give you a ceiling, not a saving. What actually comes off the payroll is a separate decision made in whole roles — you can't remove 0.4 of a person. So the tool asks what you'd genuinely act on, rather than assuming a neat proportion of cost disappears.</p>
-      </div>
-      <div class="ob-step" data-step="4">
-        <h3>Growth is capped by your bottleneck</h3>
-        <p>Average available capacity across a value stream will mislead you. Extra volume is limited by the single resource with the least capacity left. A stream showing 53% available overall can still be capped at a few hundred units by one machine.</p>
-      </div>
-      <div class="ob-step" data-step="5">
-        <h3>Run your own numbers</h3>
-        <p>The figures loaded are a worked example so you can see the method behaving before you trust it. Replace them with your own value stream, freed hours and bottleneck data — then save the model to pick it up later.</p>
-        <div class="ob-eg">Method and worked example from <em>Practical Lean Accounting</em> (Maskell &amp; Baggaley, 2nd ed.), Ch.4.</div>
-      </div>
-    </div>
-    <div class="ob-modal__foot">
-      <button class="ob-skip" onclick="closeOB()">Skip</button>
-      <div class="ob-nav">
-        <button class="btn btn--outline btn--sm" id="obBack" onclick="obNav(-1)">Back</button>
-        <button class="btn btn--primary btn--sm" id="obNext" onclick="obNav(1)">Next</button>
       </div>
     </div>
   </div>
 </div>
+
 <div class="toast" id="toast"></div>
-<button class="ob-reopen" onclick="openOB()">
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffd559" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
-  Guide
-</button>
 
 <footer class="ka-footer">
   <div class="ka-footer__top">
@@ -584,9 +676,10 @@ input[type=number]:focus{outline:2px solid var(--yellow);outline-offset:1px;bord
       </a>
       <p class="ka-footer__desc">Practical lean and continuous improvement training built for real workplaces. Structured, certificate-backed, and designed to create lasting change.</p>
       <div class="ka-footer__cert">
-        <svg width="14" height="14" fill="#ffd559" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        <svg width="13" height="13" fill="#ffd559" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
         Certificates by <strong>Kaizen Academy Australia</strong>
       </div>
+      <p style="font-size:0.74rem;color:var(--grey);margin-top:1.1rem;">Method follows <em>Practical Lean Accounting</em> (Maskell &amp; Baggaley, 2nd ed.), Ch.4.</p>
     </div>
     <div class="ka-footer__col">
       <h4>Courses</h4>
@@ -614,146 +707,306 @@ input[type=number]:focus{outline:2px solid var(--yellow);outline-offset:1px;bord
 <script>
 document.getElementById('kaYear').textContent = new Date().getFullYear();
 
-let scenario = 'eliminate';
-const FIELDS = ['revenue','material','conversion','freed-hours','hours-per-person','cost-per-person','freed-machine-hours',
-  'cur-prod','cur-nonprod','fut-prod','fut-nonprod','elim-people','elim-other',
-  'bn-hours','bn-cycle','pieces-per-unit','add-units','rev-unit','mat-unit','other-rev','grow-elim-people'];
-const DEFAULTS = {revenue:1292640,material:477160,conversion:181416,'freed-hours':2625,'hours-per-person':150,
-  'cost-per-person':2135,'freed-machine-hours':184,'cur-prod':19,'cur-nonprod':59,'fut-prod':16,'fut-nonprod':31,
-  'elim-people':17.5,'elim-other':0,'bn-hours':30,'bn-cycle':77,'pieces-per-unit':1.75,'add-units':700,
-  'rev-unit':600,'mat-unit':190,'other-rev':25500,'grow-elim-people':4,scenario:'eliminate'};
+const STEPS = [
+  {n:1, label:'Start'},
+  {n:2, label:'Value stream'},
+  {n:3, label:'Capacity'},
+  {n:4, label:'Freed'},
+  {n:5, label:'Decision'},
+  {n:6, label:'Detail'}
+];
+const FIELDS = ['revenue','material','conversion','cur-prod','cur-nonprod','fut-prod','fut-nonprod',
+  'freed-hours','hours-per-person','cost-per-person','freed-machine-hours',
+  'redeploy-people','other-cost-removed','bn-hours','bn-cycle','pieces-per-unit',
+  'add-units','rev-unit','mat-unit','other-rev'];
+const EXAMPLE = {revenue:1292640,material:477160,conversion:181416,'cur-prod':19,'cur-nonprod':59,
+  'fut-prod':16,'fut-nonprod':31,'freed-hours':2625,'hours-per-person':150,'cost-per-person':2135,
+  'freed-machine-hours':184,'redeploy-people':13.5,'other-cost-removed':0,'bn-hours':30,'bn-cycle':77,
+  'pieces-per-unit':1.75,'add-units':700,'rev-unit':600,'mat-unit':190,'other-rev':25500,path:'both'};
 
-function v(id){ return parseFloat(document.getElementById(id).value) || 0; }
-function fmtC(n){ const s = n<0 ? '–$' : '$'; return s + Math.abs(Math.round(n)).toLocaleString('en-US'); }
+let step = 1, path = null, wizardDone = false;
+
+function el(id){ return document.getElementById(id); }
+function v(id){ const e=el(id); return e ? (parseFloat(e.value)||0) : 0; }
+function has(id){ const e=el(id); return e && e.value!==''; }
+function fmtC(n){ return (n<0?'–$':'$') + Math.abs(Math.round(n)).toLocaleString('en-US'); }
 function fmtN(n,d){ return n.toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); }
-function fmtD(n){ if(Math.round(n)===0) return '$0'; return (n>0?'+':'') + fmtC(n).replace('–',''); }
+function fmtD(n){ if(Math.round(n)===0) return '$0'; return (n>0?'+':'–') + fmtC(Math.abs(n)).replace('–',''); }
+function toggleDef(id){ el(id).classList.toggle('open'); }
 
-function selectScenario(name){
-  scenario = name;
-  document.querySelectorAll('.scenario-card').forEach(c=>c.classList.remove('selected'));
-  document.getElementById('sc-'+name).classList.add('selected');
-  document.getElementById('p-eliminate').classList.toggle('hidden', name!=='eliminate');
-  document.getElementById('p-grow').classList.toggle('hidden', name!=='grow');
+function renderProgress(){
+  const w = el('progressInner'); w.innerHTML='';
+  STEPS.forEach((s,i)=>{
+    const d=document.createElement('div');
+    d.className='pstep'+(s.n===step?' active':'')+(s.n<step?' done':'');
+    d.innerHTML='<div class="pstep__dot">'+(s.n<step?'✓':s.n)+'</div><div class="pstep__lbl">'+s.label+'</div>'+(i<STEPS.length-1?'<div class="pstep__line"></div>':'');
+    d.onclick=()=>{ if(s.n<step||wizardDone) goStep(s.n); };
+    d.style.cursor=(s.n<step||wizardDone)?'pointer':'default';
+    w.appendChild(d);
+  });
+}
+
+function goStep(n){
+  step=n;
+  document.querySelectorAll('.wstep').forEach(s=>s.classList.toggle('active',parseInt(s.dataset.w)===n));
+  el('wiz').style.display='block';
+  el('ws').classList.remove('active');
+  el('progress').style.display='block';
+  if(n===6) renderStep6();
+  renderProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
   calc();
 }
 
-function setBar(pid,nid,aid,p,n,a){
-  document.getElementById(pid).style.width=p+'%'; document.getElementById(pid).textContent=p>7?p+'%':'';
-  document.getElementById(nid).style.width=n+'%'; document.getElementById(nid).textContent=n>7?n+'%':'';
-  document.getElementById(aid).style.width=a+'%'; document.getElementById(aid).textContent=a>7?a+'%':'';
+function selectPath(p){
+  path=p;
+  ['redeploy','grow','both'].forEach(x=>el('path-'+x).classList.toggle('selected',x===p));
+  el('btn-to-6').disabled=false;
+  calc();
+}
+
+function renderStep6(){
+  const showR = path==='redeploy'||path==='both';
+  const showG = path==='grow'||path==='both';
+  el('blk-redeploy').style.display = showR?'block':'none';
+  el('blk-grow').style.display = showG?'block':'none';
+  const titles={redeploy:'Where will the capacity go?',grow:'How much can you actually grow?',both:'Your growth and your redeployment'};
+  const intros={
+    redeploy:'Freed hours tell you the ceiling. What matters financially is how much cost genuinely leaves this value stream.',
+    grow:'Additional volume is limited by your bottleneck, so start there before entering how much you plan to sell.',
+    both:'Enter the growth you can realistically win, then the capacity you will move elsewhere.'};
+  el('s6-title').textContent=titles[path]||'Fill in your chosen path';
+  el('s6-intro').textContent=intros[path]||'';
+}
+
+function finishWizard(){
+  wizardDone=true;
+  el('wiz').style.display='none';
+  el('ws').classList.add('active');
+  el('progress').style.display='none';
+  buildMirrors();
+  calc();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function reopenWizard(){ wizardDone=true; goStep(step===6?6:5); }
+
+// Mirror editable inputs into the workspace
+function mirrorField(id,label){
+  return '<div class="field" style="margin-bottom:0.8rem;"><div class="field__top"><label>'+label+'</label></div>'
+    + '<input type="number" value="'+(el(id).value)+'" oninput="syncFrom(\''+id+'\',this.value)" /></div>';
+}
+function buildMirrors(){
+  el('mirror-vs').innerHTML = mirrorField('revenue','Monthly revenue ($)')
+    + mirrorField('material','Material costs ($)') + mirrorField('conversion','Conversion costs ($)');
+  el('mirror-cap').innerHTML = mirrorField('freed-hours','Freed people-hours / month')
+    + mirrorField('hours-per-person','Hours per person / month') + mirrorField('cost-per-person','Cost per employee / month ($)');
+  let p='';
+  if(path==='redeploy'||path==='both'){
+    p += '<div class="sub-h" style="margin-top:0;padding-top:0;border-top:none;">Redeploy</div>'
+      + mirrorField('redeploy-people','Equivalent people moving out')
+      + mirrorField('other-cost-removed','Other cost removed ($)');
+  }
+  if(path==='grow'||path==='both'){
+    p += '<div class="sub-h">Grow</div>'
+      + mirrorField('add-units','Additional units / month')
+      + mirrorField('rev-unit','Revenue per unit ($)')
+      + mirrorField('mat-unit','Material per unit ($)')
+      + mirrorField('other-rev','Other added revenue ($)');
+  }
+  el('mirror-path').innerHTML = p || '<p class="empty-note">No path chosen yet.</p>';
+}
+function syncFrom(id,val){ el(id).value=val; calc(); }
+
+function setSeg(id,pct,txt){
+  const e=el(id); e.style.width=Math.max(0,pct)+'%'; e.textContent=(pct>8?txt:'');
 }
 
 function calc(){
   const revenue=v('revenue'), material=v('material'), conversion=v('conversion');
-  const baseProfit = revenue - material - conversion;
-  document.getElementById('d-cm').textContent = fmtC(revenue-material);
-  document.getElementById('d-profit').textContent = fmtC(baseProfit);
+  const baseProfit = revenue-material-conversion;
+  const anyVS = has('revenue')||has('material')||has('conversion');
+  el('c-cm').textContent = anyVS ? fmtC(revenue-material) : '—';
+  el('c-profit').textContent = anyVS ? fmtC(baseProfit) : '—';
+
+  // capacity categories
+  const cp=v('cur-prod'), cn=v('cur-nonprod'), ca=100-cp-cn;
+  const fp=v('fut-prod'), fn=v('fut-nonprod'), fa=100-fp-fn;
+  const curSet = has('cur-prod')||has('cur-nonprod');
+  const futSet = has('fut-prod')||has('fut-nonprod');
+  el('c-cur-avail').textContent = curSet ? Math.max(0,ca).toFixed(0)+'%' : '—';
+  el('c-fut-avail').textContent = futSet ? Math.max(0,fa).toFixed(0)+'%' : '—';
+  const wc=el('w-cap');
+  if((curSet&&ca<0)||(futSet&&fa<0)){ wc.classList.remove('hidden');
+    wc.textContent='Productive plus nonproductive comes to more than 100%. Check the figures — together they cannot exceed all available time.';
+  } else wc.classList.add('hidden');
 
   // freed capacity
-  const hpp = v('hours-per-person');
+  const hpp=v('hours-per-person'), cpp=v('cost-per-person');
   const equiv = hpp>0 ? v('freed-hours')/hpp : 0;
-  document.getElementById('d-equiv').textContent = fmtN(equiv,1)+' people';
+  const equivSet = has('freed-hours')&&has('hours-per-person');
+  el('c-equiv').textContent = equivSet ? fmtN(equiv,1)+' people' : '—';
+  el('c-equiv-val').textContent = (equivSet&&has('cost-per-person')) ? fmtC(equiv*cpp)+' / month' : '—';
+  const hr=el('hint-rp'); if(hr) hr.textContent = equivSet ? 'Freed capacity gives you a ceiling of '+fmtN(equiv,1)+' equivalent people.' : 'Enter your freed hours in the previous step to see your ceiling.';
 
-  // capacity bars
-  const cp=v('cur-prod'), cn=v('cur-nonprod'); const ca=Math.max(0,100-cp-cn);
-  const fp=v('fut-prod'), fn=v('fut-nonprod'); const fa=Math.max(0,100-fp-fn);
-  setBar('cap-cur-p','cap-cur-n','cap-cur-a',cp,cn,ca);
-  setBar('cap-fut-p','cap-fut-n','cap-fut-a',fp,fn,fa);
-  document.getElementById('cap-cur-lbl').textContent = ca+'% available';
-  document.getElementById('cap-fut-lbl').textContent = fa+'% available';
-
-  let nRev=revenue, nMat=material, nCon=conversion;
-  let label,sub,formula,iTitle,iText;
-  const cpp = v('cost-per-person');
-
-  if(scenario==='eliminate'){
-    const people=v('elim-people'), other=v('elim-other');
-    const saving = people*cpp + other;
-    nCon = conversion - saving;
-    label='Alternative 1 — Annual Profit Impact';
-    sub = 'Removing '+fmtN(people,1)+' people at '+fmtC(cpp)+' each'+(other>0?', plus '+fmtC(other)+' of other cost':'')+', annualised.';
-    formula = 'Conversion cost saving = People eliminated × Cost per person'+(other>0?' + Other cost removed':'')+'<br>'
-            + '= '+fmtN(people,1)+' × '+fmtC(cpp)+(other>0?' + '+fmtC(other):'')+' = '+fmtC(saving)+'/mo<br>'
-            + 'Revenue and material costs are unchanged — sales stay flat.';
-    iTitle='Freed Hours Are a Ceiling, Not a Saving';
-    iText='The freed hours tell you how many equivalent people could be removed. What actually comes off the payroll is a separate decision, and it is made in whole people — you cannot remove 0.4 of a role. That is why this figure is entered rather than derived — and why elimination so often delivers less than the headline freed capacity suggests.';
-    const w=document.getElementById('warn-elim');
-    if(people>equiv+0.001){
-      w.classList.remove('hidden');
-      w.innerHTML='You are eliminating '+fmtN(people,1)+' people but only '+fmtN(equiv,1)+' equivalent people have been freed. Removing more than the improvement released will take capacity out of productive work.';
-    } else w.classList.add('hidden');
-  } else {
-    const bnHours=v('bn-hours'), cycle=v('bn-cycle'), ppu=v('pieces-per-unit');
-    const pieces = cycle>0 ? (bnHours*3600)/cycle : 0;
-    const maxUnits = ppu>0 ? pieces/ppu : 0;
-    document.getElementById('d-bn-pieces').textContent = fmtN(Math.floor(pieces));
-    document.getElementById('d-bn-units').textContent = fmtN(Math.floor(maxUnits));
-
-    const units=v('add-units'), rpu=v('rev-unit'), mpu=v('mat-unit'), oRev=v('other-rev');
-    const gPeople=v('grow-elim-people');
-    const addRev = units*rpu + oRev;
-    const addMat = units*mpu;
-    const conSave = gPeople*cpp;
-    nRev = revenue + addRev;
-    nMat = material + addMat;
-    nCon = conversion - conSave;
-    label='Alternative 2 — Annual Profit Impact';
-    sub = fmtN(units)+' additional units plus '+fmtC(oRev)+' other revenue, at '+fmtC(rpu-mpu)+' contribution each, annualised.';
-    formula = 'Added revenue = Units × Revenue/unit + Other revenue<br>'
-            + '= '+fmtN(units)+' × '+fmtC(rpu)+' + '+fmtC(oRev)+' = '+fmtC(addRev)+'/mo<br>'
-            + 'Added material = Units × Material/unit = '+fmtC(addMat)+'/mo<br>'
-            + (conSave>0 ? 'Conversion saving = '+fmtN(gPeople,1)+' × '+fmtC(cpp)+' = '+fmtC(conSave)+'/mo<br>' : '')
-            + 'No other conversion cost is added — the labour is already paid for.';
-    iTitle='Only Material Cost Rises';
-    iText='Because the people and machines are already being paid for, additional volume incurs only material and other truly variable costs. That is what makes growth so much more profitable than elimination. The constraint is not money but the bottleneck — the single resource with the least available capacity caps how much extra volume the value stream can actually absorb.';
-    const w=document.getElementById('warn-grow');
-    if(units>maxUnits+0.5){
-      w.classList.remove('hidden');
-      w.innerHTML='Planned volume of '+fmtN(units)+' units exceeds the bottleneck capacity of '+fmtN(Math.floor(maxUnits))+' units. Further improvement at the bottleneck would be needed before this volume is achievable.';
-    } else w.classList.add('hidden');
+  // bottleneck
+  const bnH=v('bn-hours'), cyc=v('bn-cycle'), ppu=v('pieces-per-unit')||1;
+  const pieces = cyc>0 ? (bnH*3600)/cyc : 0;
+  const maxUnits = ppu>0 ? pieces/ppu : 0;
+  if(el('c-bn-pieces')){
+    const bnSet = has('bn-hours')&&has('bn-cycle');
+    el('c-bn-pieces').textContent = bnSet ? fmtN(Math.floor(pieces)) : '—';
+    el('c-bn-units').textContent = bnSet ? fmtN(Math.floor(maxUnits))+' units' : '—';
   }
 
-  const nProfit = nRev - nMat - nCon;
-  const set=(id,val)=>document.getElementById(id).textContent=val;
-  set('t-rev-b',fmtC(revenue)); set('t-rev-a',fmtC(nRev)); set('t-rev-d',fmtD(nRev-revenue));
-  set('t-mat-b',fmtC(material)); set('t-mat-a',fmtC(nMat)); set('t-mat-d',fmtD(nMat-material));
-  set('t-con-b',fmtC(conversion)); set('t-con-a',fmtC(nCon)); set('t-con-d',fmtD(nCon-conversion));
-  set('t-pro-b',fmtC(baseProfit)); set('t-pro-a',fmtC(nProfit)); set('t-pro-d',fmtD(nProfit-baseProfit));
-  ['t-rev-d','t-mat-d','t-con-d','t-pro-d'].forEach(id=>{
-    const el=document.getElementById(id); const t=el.textContent;
-    el.className = t.startsWith('+')?'delta-pos':(t.startsWith('–')?'delta-neg':'');
+  // ── compute ALL paths from the same inputs ──
+  const R = { people:v('redeploy-people'), other:v('other-cost-removed') };
+  const G = { units:v('add-units'), rpu:v('rev-unit'), mpu:v('mat-unit'), orev:v('other-rev') };
+  const redeploySave = R.people*cpp + R.other;
+  const addRev = G.units*G.rpu + G.orev;
+  const addMat = G.units*G.mpu;
+
+  const SC = {
+    none:     {rev:revenue,        mat:material,        con:conversion,               ppl:0,        capUsed:0},
+    redeploy: {rev:revenue,        mat:material,        con:conversion-redeploySave,  ppl:R.people, capUsed:(equiv>0?R.people/equiv:0)},
+    grow:     {rev:revenue+addRev, mat:material+addMat, con:conversion,               ppl:0,        capUsed:(maxUnits>0?G.units/maxUnits:0)},
+    both:     {rev:revenue+addRev, mat:material+addMat, con:conversion-redeploySave,  ppl:R.people, capUsed:0}
+  };
+  SC.both.capUsed = Math.min(1, SC.redeploy.capUsed + SC.grow.capUsed);
+  Object.keys(SC).forEach(k=>{
+    SC[k].profit = SC[k].rev - SC[k].mat - SC[k].con;
+    SC[k].delta  = SC[k].profit - baseProfit;
+    SC[k].annual = SC[k].delta * 12;
   });
 
-  document.getElementById('result-label').textContent=label;
-  document.getElementById('result-value').textContent=fmtC((nProfit-baseProfit)*12);
-  document.getElementById('result-sub').textContent=sub;
-  document.getElementById('formula-text').innerHTML=formula;
-  document.getElementById('insight-title').textContent=iTitle;
-  document.getElementById('insight-text').textContent=iText;
+  const KEYS=['none','redeploy','grow','both'];
+  const showAll = anyVS;
+  // best performer among the three real paths
+  let best=null, bestVal=-Infinity;
+  ['redeploy','grow','both'].forEach(k=>{ if(SC[k].annual>bestVal){bestVal=SC[k].annual;best=k;} });
+
+  KEYS.forEach(k=>{
+    const s=SC[k];
+    const P=(id,val)=>{ const e=el(id); if(e) e.textContent=val; };
+    P('x-cap-'+k, showAll ? (s.capUsed>0 ? Math.round(Math.min(100,s.capUsed*100))+'%' : '0%') : '—');
+    P('x-ppl-'+k, showAll ? (s.ppl>0 ? fmtN(s.ppl,1) : '—') : '—');
+    P('x-rev-'+k, showAll ? fmtC(s.rev) : '—');
+    P('x-mat-'+k, showAll ? fmtC(s.mat) : '—');
+    P('x-con-'+k, showAll ? fmtC(s.con) : '—');
+    P('x-pro-'+k, showAll ? fmtC(s.profit) : '—');
+    P('x-ann-'+k, showAll ? (Math.round(s.annual)===0 ? '$0' : fmtC(s.annual)) : '—');
+    // highlight chosen column
+    const isChosen = (k===path);
+    const hd=el('h-'+k); if(hd) hd.classList.toggle('chosen', isChosen);
+    ['cap','ppl','rev','mat','con','pro','ann'].forEach(r=>{
+      const cell=el('x-'+r+'-'+k); if(cell) cell.classList.toggle('chosen', isChosen);
+    });
+    // mark the strongest option
+    const ann=el('x-ann-'+k);
+    if(ann) ann.classList.toggle('best', showAll && k===best && k!==path && SC[k].annual>0);
+  });
+
+  // chosen-path narrative
+  let nRev, nMat, nCon, fx='', insT='What this means', insB='', label='Annual impact', sub='';
+  const cur = path ? SC[path] : SC.none;
+  nRev=cur.rev; nMat=cur.mat; nCon=cur.con;
+  const nProfit=cur.profit, delta=cur.delta;
+  const doR = path==='redeploy'||path==='both';
+  const doG = path==='grow'||path==='both';
+
+  if(path===null){
+    sub='Choose a path in step 5 to see your result.';
+  } else if(path==='redeploy'){
+    label='Annual cost removed from this value stream';
+    sub = fmtN(R.people,1)+' equivalent people moved out at '+fmtC(cpp)+' each per month'+(R.other>0?', plus other cost removed':'')+'.';
+    fx = 'Conversion cost removed = People moved out × Cost per person'+(R.other>0?' + Other cost':'')+'<br>'
+       + '= '+fmtN(R.people,1)+' × '+fmtC(cpp)+(R.other>0?' + '+fmtC(R.other):'')+' = '+fmtC(redeploySave)+' / month<br>'
+       + 'Revenue and material costs are unchanged.';
+    insT='Freed hours are a ceiling, not a saving';
+    insB='The capacity released tells you how much could move. What matters financially is how much genuinely leaves this value stream — and because roles move as whole people, that is usually less. The cost does not disappear from the business either; it moves to wherever the capacity is now doing useful work.';
+  } else if(path==='grow'){
+    label='Annual profit impact';
+    sub = fmtN(G.units)+' additional units at '+fmtC(G.rpu-G.mpu)+' contribution each'+(G.orev>0?', plus other revenue':'')+'.';
+    fx = 'Added revenue = Units × Revenue per unit'+(G.orev>0?' + Other revenue':'')+'<br>'
+       + '= '+fmtN(G.units)+' × '+fmtC(G.rpu)+(G.orev>0?' + '+fmtC(G.orev):'')+' = '+fmtC(addRev)+' / month<br>'
+       + 'Added material = '+fmtN(G.units)+' × '+fmtC(G.mpu)+' = '+fmtC(addMat)+' / month<br>'
+       + 'No conversion cost is added — the people and machines are already paid for.';
+    insT='Only material cost rises';
+    insB='Because the capacity is already being paid for, extra volume through this value stream carries only material and other truly variable costs. That is why growth typically returns considerably more than redeployment from the same improvement. Your limit is not money but the bottleneck.';
+  } else {
+    label='Annual profit impact';
+    sub = fmtN(G.units)+' additional units and '+fmtN(R.people,1)+' equivalent people moved out.';
+    fx = 'Added revenue = '+fmtC(addRev)+' / month<br>'
+       + 'Added material = '+fmtC(addMat)+' / month<br>'
+       + 'Conversion cost removed = '+fmtC(redeploySave)+' / month<br>'
+       + 'Net monthly change = '+fmtC(delta);
+    insT='Growth and redeployment together';
+    insB='Most companies land here — take the volume the market will bear, and move the capacity you cannot fill to where it is needed. The growth portion adds only material cost; the redeployment portion removes conversion cost from this value stream.';
+  }
+
+  // nudge if another path beats the chosen one
+  const lg=el('cmp-legend');
+  if(lg){
+    let t='Your chosen path is highlighted. The other columns use the same inputs, so you can see what each decision would be worth before committing to it.';
+    if(showAll && path && best && best!==path && SC[best].annual > SC[path].annual){
+      t += ' On these figures, ' + (best==='both'?'doing both':best==='grow'?'growing':'redeploying') + ' would return '
+        + fmtC(SC[best].annual - SC[path].annual) + ' more a year than the path you have chosen.';
+    }
+    lg.textContent=t;
+  }
+
+  // warnings
+  const wr=el('w-rp');
+  if(wr){
+    if(doR && v('redeploy-people')>equiv+0.001 && equivSet){
+      wr.classList.remove('hidden');
+      wr.textContent='You are moving out '+fmtN(v('redeploy-people'),1)+' equivalent people but only '+fmtN(equiv,1)+' were freed. Taking out more than the improvement released will pull capacity from productive work.';
+    } else wr.classList.add('hidden');
+  }
+  const wg=el('w-gr');
+  if(wg){
+    if(doG && v('add-units')>maxUnits+0.5 && has('bn-hours')&&has('bn-cycle')){
+      wg.classList.remove('hidden');
+      wg.textContent='Planned volume of '+fmtN(v('add-units'))+' units exceeds your bottleneck capacity of '+fmtN(Math.floor(maxUnits))+'. The bottleneck needs improving before this volume is achievable.';
+    } else wg.classList.add('hidden');
+  }
 }
 
-// save / reset
-const KEY='cap2cash_v2';
-function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2200);}
-function saveModel(){const d={};FIELDS.forEach(f=>d[f]=document.getElementById(f).value);d.scenario=scenario;
-  try{localStorage.setItem(KEY,JSON.stringify(d));showToast('Model saved to this browser');}catch(e){showToast('Could not save — storage unavailable');}}
-function applyData(d){FIELDS.forEach(f=>{if(d[f]!==undefined)document.getElementById(f).value=d[f];});selectScenario(d.scenario||'eliminate');}
-function loadModel(){try{const r=localStorage.getItem(KEY);if(!r)return false;applyData(JSON.parse(r));return true;}catch(e){return false;}}
-function resetModel(){applyData(DEFAULTS);try{localStorage.removeItem(KEY);}catch(e){}showToast('Reset to the worked example figures');}
+// save / example / clear
+const KEY='cap2cash_v3';
+function showToast(m){const t=el('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2400);}
+function saveModel(){
+  const d={}; FIELDS.forEach(f=>{ if(el(f)) d[f]=el(f).value; }); d.path=path; d.step=step; d.done=wizardDone;
+  try{ localStorage.setItem(KEY,JSON.stringify(d)); showToast('Saved to this browser'); }
+  catch(e){ showToast('Could not save — storage unavailable'); }
+}
+function applyData(d){
+  FIELDS.forEach(f=>{ if(el(f)) el(f).value = (d[f]!==undefined && d[f]!==null) ? d[f] : ''; });
+  if(d.path) selectPath(d.path); else { path=null; ['redeploy','grow','both'].forEach(x=>el('path-'+x).classList.remove('selected')); el('btn-to-6').disabled=true; }
+  calc();
+}
+function loadModel(){
+  try{ const r=localStorage.getItem(KEY); if(!r) return false;
+    const d=JSON.parse(r); applyData(d);
+    if(d.done){ wizardDone=true; step=d.step||6; finishWizard(); } else goStep(d.step||1);
+    return true;
+  }catch(e){ return false; }
+}
+function loadExample(){
+  applyData(EXAMPLE);
+  showToast('Worked example loaded — every field is editable');
+  if(wizardDone) buildMirrors();
+}
+function clearAll(){
+  FIELDS.forEach(f=>{ if(el(f)) el(f).value=''; });
+  path=null; wizardDone=false; step=1;
+  ['redeploy','grow','both'].forEach(x=>el('path-'+x).classList.remove('selected'));
+  el('btn-to-6').disabled=true;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  goStep(1);
+  showToast('Cleared — all fields are empty');
+}
 
-// onboarding
-const OBN=5; let obStep=1;
-function buildDots(){const d=document.getElementById('obDots');d.innerHTML='';for(let i=1;i<=OBN;i++){const x=document.createElement('div');x.className='ob-dot'+(i===obStep?' active':'');x.onclick=()=>{obStep=i;renderOB();};d.appendChild(x);}}
-function renderOB(){document.querySelectorAll('.ob-step').forEach(s=>s.classList.toggle('active',parseInt(s.dataset.step)===obStep));buildDots();
-  document.getElementById('obBack').style.visibility=obStep===1?'hidden':'visible';
-  document.getElementById('obNext').textContent=obStep===OBN?'Start Calculating':'Next';}
-function obNav(dir){if(obStep===OBN&&dir===1){closeOB();document.getElementById('calculator').scrollIntoView({behavior:'smooth'});return;}obStep=Math.min(OBN,Math.max(1,obStep+dir));renderOB();}
-function openOB(){obStep=1;renderOB();document.getElementById('obOverlay').classList.add('open');}
-function closeOB(){document.getElementById('obOverlay').classList.remove('open');try{sessionStorage.setItem('cap2cash_ob2','1');}catch(e){}}
-document.addEventListener('keydown',e=>{if(!document.getElementById('obOverlay').classList.contains('open'))return;
-  if(e.key==='Escape')closeOB(); if(e.key==='ArrowRight')obNav(1); if(e.key==='ArrowLeft')obNav(-1);});
-setTimeout(()=>{try{if(!sessionStorage.getItem('cap2cash_ob2'))openOB();}catch(e){openOB();}},350);
-
+renderProgress();
 if(!loadModel()) calc();
 </script>
 </body>
