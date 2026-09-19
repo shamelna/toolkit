@@ -327,17 +327,18 @@ svg.icon{display:block;flex-shrink:0;}
       <div class="wcard">
         <div class="wkicker">Step 3 of 6 · The capacity picture</div>
         <h2>How is your capacity actually being used?</h2>
-        <p class="wintro">Capacity splits three ways. Understanding the split is what makes freed capacity visible — improvement usually moves time out of nonproductive and into available.</p>
+        <p class="wintro">Capacity splits three ways. Improvement moves time out of nonproductive and into available — and it's that available slice the rest of this tool works with.</p>
 
         <div class="eg">
           <div class="eg__h">The three categories</div>
-          <p><strong>Productive</strong> — time spent creating value the customer pays for. Actual processing.<br />
+          <p><strong>Productive</strong> — time spent creating value the customer pays for.<br />
           <strong>Nonproductive</strong> — time consumed by waste: setup, rework, waiting, moving, inspection.<br />
           <strong>Available</strong> — time not being used at all. This is your free capacity.</p>
         </div>
 
-        <div class="note-yellow">
-          Enter these as percentages of total available time. They should each total 100 or less — the <strong>available</strong> figure is worked out for you as the remainder. If you don't have measured figures, reasonable estimates are fine; this section shapes the picture rather than the money.
+        <div class="legend">
+          <span><i class="i-in"></i>You enter this</span>
+          <span><i class="i-calc"></i>Calculated for you</span>
         </div>
 
         <div class="sub-h">Before the improvement</div>
@@ -370,6 +371,7 @@ svg.icon{display:block;flex-shrink:0;}
           <div class="calcbox__row hi"><span class="cl">Available after <span class="chip">Calculated</span></span><span class="cv" id="c-fut-avail">—</span></div>
         </div>
         <div class="warn hidden" id="w-cap"></div>
+        <span class="fhint" style="margin-top:0.7rem;">The next step turns this percentage into hours you can actually act on.</span>
 
         <div class="wnav">
           <button class="btn btn--outline btn--sm" onclick="goStep(2)">Back</button>
@@ -378,42 +380,57 @@ svg.icon{display:block;flex-shrink:0;}
       </div>
     </div>
 
-    <!-- STEP 4 — FREED CAPACITY -->
+    <!-- STEP 4 — AVAILABLE HOURS -->
     <div class="wstep" data-w="4">
       <div class="wcard">
-        <div class="wkicker">Step 4 of 6 · What the improvement freed</div>
-        <h2>Convert freed time into equivalent people</h2>
-        <p class="wintro">Capacity is measured in hours — the people-hours and machine-hours available to you. Turning those hours into equivalent people is what makes the financial decision possible.</p>
+        <div class="wkicker">Step 4 of 6 · From percentage to hours</div>
+        <h2>How many hours is that available capacity, really?</h2>
+        <p class="wintro">A percentage can't be acted on. Tell the tool the size of your value stream and it converts the available capacity from the previous step into hours — then takes off the buffer you want to keep.</p>
 
-        <div class="field">
-          <div class="field__top"><label for="freed-hours">Freed people-hours per month</label><button class="defbtn" onclick="toggleDef('d-fh')">?</button></div>
-          <div class="defbox" id="d-fh">The total hours of people's time the improvement released across the value stream, in a month.<em>Example: a changeover reduction saving 30 minutes across 12 changeovers a day, 21 days a month, plus rework removed — added up in hours.</em></div>
-          <input type="number" id="freed-hours" placeholder="0" oninput="calc()" />
+        <div class="calcbox" style="margin-bottom:1.4rem;">
+          <div class="calcbox__row"><span class="cl">Available capacity after improvement <span class="chip">From step 3</span></span><span class="cv" id="c4-avail-pct">—</span></div>
         </div>
 
+        <div class="sub-h" style="margin-top:0;padding-top:0;border-top:none;">Size of the value stream</div>
+        <div class="fgrid">
+          <div class="field">
+            <div class="field__top"><label for="headcount">People in the value stream</label></div>
+            <input type="number" id="headcount" step="0.5" placeholder="0" oninput="calc()" />
+          </div>
+          <div class="field">
+            <div class="field__top"><label for="hours-per-person">Hours per person per month</label><button class="defbtn" onclick="toggleDef('d-hpp')">?</button></div>
+            <div class="defbox" id="d-hpp">The hours one person is available to work in a month, after holidays, breaks and planned absence.<em>Commonly 150 to 170. Use 160 if you want a round figure.</em></div>
+            <input type="number" id="hours-per-person" placeholder="0" oninput="calc()" />
+          </div>
+        </div>
         <div class="field">
-          <div class="field__top"><label for="hours-per-person">Available hours per person per month</label><button class="defbtn" onclick="toggleDef('d-hpp')">?</button></div>
-          <div class="defbox" id="d-hpp">The hours one person is actually available to work in a month, after holidays, breaks and planned absence.<em>Commonly between 140 and 160. The worked example uses 150.</em></div>
-          <input type="number" id="hours-per-person" placeholder="0" oninput="calc()" />
+          <div class="field__top"><label for="hourly-rate">Fully loaded hourly rate ($)</label><button class="defbtn" onclick="toggleDef('d-hr')">?</button></div>
+          <div class="defbox" id="d-hr">What one hour of value stream labour costs — wages plus benefits, payroll taxes and anything else that travels with the role.<em>Take total value stream labour cost for the month and divide by total hours worked.</em></div>
+          <input type="number" id="hourly-rate" step="0.01" placeholder="0" oninput="calc()" />
         </div>
 
-        <div class="field">
-          <div class="field__top"><label for="cost-per-person">Cost per employee per month ($)</label><button class="defbtn" onclick="toggleDef('d-cpp')">?</button></div>
-          <div class="defbox" id="d-cpp">Fully loaded monthly cost of one value stream employee — wages plus benefits, payroll taxes and anything else that leaves with the role.<em>Take total value stream labour cost and divide by headcount.</em></div>
-          <input type="number" id="cost-per-person" placeholder="0" oninput="calc()" />
+        <div class="calcbox" style="margin-bottom:1.4rem;">
+          <div class="calcbox__row"><span class="cl">Total capacity <span class="chip">Calculated</span></span><span class="cv" id="c4-total-hours">—</span></div>
+          <div class="calcbox__row hi"><span class="cl">Available hours <span class="chip">Calculated</span></span><span class="cv" id="c4-avail-hours">—</span></div>
         </div>
 
+        <div class="sub-h">How much do you want to hold back?</div>
+        <div class="note-yellow">
+          Running at full stretch leaves nothing for demand spikes, absence or the next improvement. Decide what minimum available capacity you want to protect — the tool will only let you deploy what's left above it.
+        </div>
         <div class="field">
-          <div class="field__top"><label for="freed-machine-hours">Freed machine-hours per month <span style="font-weight:400;color:var(--grey);font-size:0.78rem;">(optional)</span></label></div>
-          <input type="number" id="freed-machine-hours" placeholder="0" oninput="calc()" />
-          <span class="fhint">Recorded for the capacity picture. It doesn't change the money unless you also remove a machine cost later.</span>
+          <div class="field__top"><label for="min-avail">Minimum available capacity to keep (%)</label></div>
+          <input type="number" id="min-avail" placeholder="0" oninput="calc()" />
+          <span class="fhint">As a percentage of total capacity. Enter 0 if you want to deploy all of it.</span>
         </div>
 
         <div class="calcbox">
-          <div class="calcbox__row hi"><span class="cl">Equivalent people freed <span class="chip">Calculated</span></span><span class="cv" id="c-equiv">—</span></div>
-          <div class="calcbox__row"><span class="cl">Value of that time per month <span class="chip">Calculated</span></span><span class="cv" id="c-equiv-val">—</span></div>
+          <div class="calcbox__row"><span class="cl">Buffer held back <span class="chip">Calculated</span></span><span class="cv" id="c4-buffer-hours">—</span></div>
+          <div class="calcbox__row hi"><span class="cl">Deployable hours <span class="chip">Calculated</span></span><span class="cv" id="c4-deploy-hours">—</span></div>
+          <div class="calcbox__row"><span class="cl">Worth per month at your rate <span class="chip">Calculated</span></span><span class="cv" id="c4-deploy-value">—</span></div>
+          <div class="calcbox__row"><span class="cl">Equivalent to <span class="chip">Calculated</span></span><span class="cv" id="c4-deploy-people">—</span></div>
         </div>
-        <span class="fhint" style="margin-top:0.6rem;">This is a ceiling, not a saving. It tells you how much capacity is available to act on — what you actually do with it comes next.</span>
+        <div class="warn hidden" id="w-buffer"></div>
 
         <div class="wnav">
           <button class="btn btn--outline btn--sm" onclick="goStep(3)">Back</button>
@@ -426,29 +443,33 @@ svg.icon{display:block;flex-shrink:0;}
     <div class="wstep" data-w="5">
       <div class="wcard">
         <div class="wkicker">Step 5 of 6 · The decision</div>
-        <h2>What will you do with the freed capacity?</h2>
-        <p class="wintro">This is the decision that converts an operational result into a financial one. There's no third option where the resources stay, sales stay flat, and the improvement still shows up on the P&amp;L.</p>
+        <h2>What will you do with those hours?</h2>
+        <p class="wintro">Both paths draw from the same pool of deployable hours. There's no third option where the hours sit unused and the improvement still shows up on the P&amp;L.</p>
+
+        <div class="calcbox" style="margin-bottom:1.5rem;">
+          <div class="calcbox__row hi"><span class="cl">Deployable hours available <span class="chip">From step 4</span></span><span class="cv" id="c5-deploy">—</span></div>
+        </div>
 
         <div class="paths">
           <div class="path" id="path-redeploy" onclick="selectPath('redeploy')">
             <div class="path__t"><span class="path__n">A</span>Redeploy the capacity</div>
-            <div class="path__d">The freed people and machine time move out of this value stream, so its conversion cost falls. Revenue stays where it is.</div>
-            <div class="path__ex"><strong>In practice:</strong> people transfer to other value streams that are growing, take on work currently outsourced, backfill natural attrition instead of hiring, or replace overtime and agency labour.</div>
+            <div class="path__d">Move people out of this value stream in whole-person increments. Its labour cost falls; revenue stays where it is.</div>
+            <div class="path__ex"><strong>In practice:</strong> transfers to other value streams, taking on work currently outsourced, backfilling attrition instead of hiring, or replacing overtime and agency labour.</div>
           </div>
           <div class="path" id="path-grow" onclick="selectPath('grow')">
             <div class="path__t"><span class="path__n">B</span>Grow this value stream</div>
-            <div class="path__d">Fill the freed capacity with additional volume. Because the people and machines are already paid for, only materials rise.</div>
-            <div class="path__ex"><strong>In practice:</strong> win more work, bring outsourced volume back in-house, or take on a product line the value stream couldn't previously absorb.</div>
+            <div class="path__d">Spend the hours making more units. The people are already paid for, so only materials rise.</div>
+            <div class="path__ex"><strong>In practice:</strong> win more work, bring outsourced volume back in-house, or take on a line the value stream couldn't previously absorb.</div>
           </div>
           <div class="path" id="path-both" onclick="selectPath('both')">
             <div class="path__t"><span class="path__n">C</span>Both</div>
-            <div class="path__d">Grow into part of the capacity and redeploy the rest. This is what most companies actually do.</div>
-            <div class="path__ex"><strong>In practice:</strong> take on the volume the market will bear now, and move the capacity you can't fill to where it's needed.</div>
+            <div class="path__d">Spend some hours on growth and move the rest out. What most companies actually do.</div>
+            <div class="path__ex"><strong>In practice:</strong> take the volume the market will bear now, and move the capacity you can't fill to where it's needed.</div>
           </div>
         </div>
 
         <div class="note-yellow" style="margin-top:1.5rem;">
-          Growth usually returns considerably more than redeployment, because new volume through existing capacity carries no additional labour cost. Redeployment is often the only visible option to managers — it's worth testing growth before settling for it.
+          Growth usually returns considerably more, because new volume through hours you already pay for carries no additional labour cost. Redeployment is often the only option managers see — worth testing growth before settling for it.
         </div>
 
         <div class="wnav">
@@ -462,18 +483,28 @@ svg.icon{display:block;flex-shrink:0;}
     <div class="wstep" data-w="6">
       <div class="wcard">
         <div class="wkicker">Step 6 of 6 · The detail</div>
-        <h2 id="s6-title">Fill in your chosen path</h2>
+        <h2 id="s6-title">Spend your deployable hours</h2>
         <p class="wintro" id="s6-intro"></p>
 
+        <div class="calcbox" style="margin-bottom:1.5rem;">
+          <div class="calcbox__row"><span class="cl">Deployable hours <span class="chip">From step 4</span></span><span class="cv" id="c6-deploy">—</span></div>
+          <div class="calcbox__row"><span class="cl">Hours committed <span class="chip">Calculated</span></span><span class="cv" id="c6-used">—</span></div>
+          <div class="calcbox__row hi"><span class="cl">Hours still unspent <span class="chip">Calculated</span></span><span class="cv" id="c6-left">—</span></div>
+        </div>
+
         <div id="blk-redeploy">
-          <div class="sub-h">Redeployment</div>
+          <div class="sub-h" style="margin-top:0;padding-top:0;border-top:none;">Move people out</div>
           <div class="field">
-            <div class="field__top"><label for="redeploy-people">Equivalent people moving out of this value stream</label><button class="defbtn" onclick="toggleDef('d-rp')">?</button></div>
-            <div class="defbox" id="d-rp">How many equivalent people will genuinely leave this value stream's cost base — transferred elsewhere, replacing contract labour, or absorbed by attrition.<em>Enter what will actually happen, not the theoretical maximum. Roles move as whole people, so this is usually less than the equivalent figure calculated earlier.</em></div>
-            <input type="number" id="redeploy-people" step="0.5" placeholder="0" oninput="calc()" />
-            <span class="fhint" id="hint-rp">Freed capacity gives you a ceiling of —</span>
+            <div class="field__top"><label for="redeploy-people">People moving out of this value stream</label><button class="defbtn" onclick="toggleDef('d-rp')">?</button></div>
+            <div class="defbox" id="d-rp">Whole people only. A role moves or it doesn't — you can't transfer 0.4 of someone.<em>Each person takes their full month of hours with them, so the tool checks you have enough deployable hours to cover it.</em></div>
+            <input type="number" id="redeploy-people" step="1" placeholder="0" oninput="calc()" />
+            <span class="fhint" id="hint-rp">Each person accounts for one month of hours.</span>
           </div>
-          <div class="field">
+          <div class="calcbox">
+            <div class="calcbox__row"><span class="cl">Hours this uses <span class="chip">Calculated</span></span><span class="cv" id="c6-rp-hours">—</span></div>
+            <div class="calcbox__row hi"><span class="cl">Monthly labour cost removed <span class="chip">Calculated</span></span><span class="cv" id="c6-rp-save">—</span></div>
+          </div>
+          <div class="field" style="margin-top:1.1rem;">
             <div class="field__top"><label for="other-cost-removed">Other monthly cost removed ($) <span style="font-weight:400;color:var(--grey);font-size:0.78rem;">(optional)</span></label></div>
             <input type="number" id="other-cost-removed" placeholder="0" oninput="calc()" />
             <span class="fhint">Machines redeployed or sold, space given up, contracts ended.</span>
@@ -482,54 +513,44 @@ svg.icon{display:block;flex-shrink:0;}
         </div>
 
         <div id="blk-grow">
-          <div class="sub-h">What limits your growth</div>
-          <div class="eg">
-            <div class="eg__h">Bottleneck</div>
-            <p>Extra volume is capped by whichever resource has the least capacity left — not by the average across the value stream. A value stream showing 50% available overall can still be limited by a single machine.</p>
-          </div>
-          <div class="fgrid">
-            <div class="field">
-              <div class="field__top"><label for="bn-hours">Available hours per month at the bottleneck</label></div>
-              <input type="number" id="bn-hours" placeholder="0" oninput="calc()" />
-            </div>
-            <div class="field">
-              <div class="field__top"><label for="bn-cycle">Cycle time (seconds per piece)</label><button class="defbtn" onclick="toggleDef('d-ct')">?</button></div>
-              <div class="defbox" id="d-ct"><strong>Cycle time</strong> is how often the bottleneck completes one piece — measured, not standard.<em>Example: an SMT machine completing a board every 77 seconds.</em></div>
-              <input type="number" id="bn-cycle" placeholder="0" oninput="calc()" />
-            </div>
-          </div>
+          <div class="sub-h">Make more units</div>
           <div class="field">
-            <div class="field__top"><label for="pieces-per-unit">Pieces per finished unit</label></div>
-            <input type="number" id="pieces-per-unit" step="0.05" placeholder="1" oninput="calc()" />
-            <span class="fhint">Use 1 if the bottleneck produces finished units directly. The worked example uses 1.75 boards per controller.</span>
+            <div class="field__top"><label for="cycle-hours">Labour hours to produce one unit</label><button class="defbtn" onclick="toggleDef('d-ct')">?</button></div>
+            <div class="defbox" id="d-ct">Total value stream labour time consumed by one finished unit, in hours.<em>If you know it in minutes, divide by 60. A unit taking 45 minutes of labour is 0.75.</em></div>
+            <input type="number" id="cycle-hours" step="0.01" placeholder="0" oninput="calc()" />
           </div>
-          <div class="calcbox">
-            <div class="calcbox__row"><span class="cl">Bottleneck capacity, pieces <span class="chip">Calculated</span></span><span class="cv" id="c-bn-pieces">—</span></div>
-            <div class="calcbox__row hi"><span class="cl">Maximum additional units <span class="chip">Calculated</span></span><span class="cv" id="c-bn-units">—</span></div>
+          <div class="calcbox" style="margin-bottom:1.1rem;">
+            <div class="calcbox__row hi"><span class="cl">Maximum extra units your hours allow <span class="chip">Calculated</span></span><span class="cv" id="c6-max-units">—</span></div>
           </div>
-
-          <div class="sub-h">Planned growth</div>
           <div class="field">
             <div class="field__top"><label for="add-units">Additional units per month</label></div>
             <input type="number" id="add-units" placeholder="0" oninput="calc()" />
+            <span class="fhint">Enter what you can realistically sell, which may be less than the maximum.</span>
           </div>
           <div class="fgrid">
             <div class="field">
-              <div class="field__top"><label for="rev-unit">Revenue per unit ($)</label></div>
+              <div class="field__top"><label for="rev-unit">Selling price per unit ($)</label></div>
               <input type="number" id="rev-unit" placeholder="0" oninput="calc()" />
             </div>
             <div class="field">
-              <div class="field__top"><label for="mat-unit">Material per unit ($)</label></div>
+              <div class="field__top"><label for="mat-unit">Material cost per unit ($)</label></div>
               <input type="number" id="mat-unit" placeholder="0" oninput="calc()" />
             </div>
           </div>
-          <div class="field">
+          <div class="calcbox">
+            <div class="calcbox__row"><span class="cl">Contribution margin per unit <span class="chip">Calculated</span></span><span class="cv" id="c6-cm-unit">—</span></div>
+            <div class="calcbox__row"><span class="cl">Hours this uses <span class="chip">Calculated</span></span><span class="cv" id="c6-gr-hours">—</span></div>
+            <div class="calcbox__row hi"><span class="cl">Monthly contribution added <span class="chip">Calculated</span></span><span class="cv" id="c6-gr-cm">—</span></div>
+          </div>
+          <div class="field" style="margin-top:1.1rem;">
             <div class="field__top"><label for="other-rev">Other added monthly revenue ($) <span style="font-weight:400;color:var(--grey);font-size:0.78rem;">(optional)</span></label></div>
             <input type="number" id="other-rev" placeholder="0" oninput="calc()" />
             <span class="fhint">Subleasing freed floor space, selling excess capacity to another business.</span>
           </div>
           <div class="warn hidden" id="w-gr"></div>
         </div>
+
+        <div class="warn hidden" id="w-over"></div>
 
         <div class="wnav">
           <button class="btn btn--outline btn--sm" onclick="goStep(5)">Back</button>
@@ -565,7 +586,7 @@ svg.icon{display:block;flex-shrink:0;}
         <div class="card">
           <div class="card-title">
             <svg class="icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            Freed capacity
+            Capacity and rates
           </div>
           <div id="mirror-cap"></div>
         </div>
@@ -716,13 +737,12 @@ const STEPS = [
   {n:6, label:'Detail'}
 ];
 const FIELDS = ['revenue','material','conversion','cur-prod','cur-nonprod','fut-prod','fut-nonprod',
-  'freed-hours','hours-per-person','cost-per-person','freed-machine-hours',
-  'redeploy-people','other-cost-removed','bn-hours','bn-cycle','pieces-per-unit',
-  'add-units','rev-unit','mat-unit','other-rev'];
+  'headcount','hours-per-person','hourly-rate','min-avail',
+  'redeploy-people','other-cost-removed','cycle-hours','add-units','rev-unit','mat-unit','other-rev'];
 const EXAMPLE = {revenue:1292640,material:477160,conversion:181416,'cur-prod':19,'cur-nonprod':59,
-  'fut-prod':16,'fut-nonprod':31,'freed-hours':2625,'hours-per-person':150,'cost-per-person':2135,
-  'freed-machine-hours':184,'redeploy-people':13.5,'other-cost-removed':0,'bn-hours':30,'bn-cycle':77,
-  'pieces-per-unit':1.75,'add-units':700,'rev-unit':600,'mat-unit':190,'other-rev':25500,path:'both'};
+  'fut-prod':16,'fut-nonprod':31,headcount:50,'hours-per-person':160,'hourly-rate':13.35,'min-avail':10,
+  'redeploy-people':8,'other-cost-removed':0,'cycle-hours':1.2,'add-units':1500,'rev-unit':600,
+  'mat-unit':190,'other-rev':25500,path:'both'};
 
 let step = 1, path = null, wizardDone = false;
 
@@ -798,19 +818,22 @@ function mirrorField(id,label){
 function buildMirrors(){
   el('mirror-vs').innerHTML = mirrorField('revenue','Monthly revenue ($)')
     + mirrorField('material','Material costs ($)') + mirrorField('conversion','Conversion costs ($)');
-  el('mirror-cap').innerHTML = mirrorField('freed-hours','Freed people-hours / month')
-    + mirrorField('hours-per-person','Hours per person / month') + mirrorField('cost-per-person','Cost per employee / month ($)');
+  el('mirror-cap').innerHTML = mirrorField('headcount','People in the value stream')
+    + mirrorField('hours-per-person','Hours per person / month')
+    + mirrorField('hourly-rate','Fully loaded hourly rate ($)')
+    + mirrorField('min-avail','Minimum available capacity kept (%)');
   let p='';
   if(path==='redeploy'||path==='both'){
     p += '<div class="sub-h" style="margin-top:0;padding-top:0;border-top:none;">Redeploy</div>'
-      + mirrorField('redeploy-people','Equivalent people moving out')
+      + mirrorField('redeploy-people','People moving out')
       + mirrorField('other-cost-removed','Other cost removed ($)');
   }
   if(path==='grow'||path==='both'){
     p += '<div class="sub-h">Grow</div>'
+      + mirrorField('cycle-hours','Labour hours per unit')
       + mirrorField('add-units','Additional units / month')
-      + mirrorField('rev-unit','Revenue per unit ($)')
-      + mirrorField('mat-unit','Material per unit ($)')
+      + mirrorField('rev-unit','Selling price per unit ($)')
+      + mirrorField('mat-unit','Material cost per unit ($)')
       + mirrorField('other-rev','Other added revenue ($)');
   }
   el('mirror-path').innerHTML = p || '<p class="empty-note">No path chosen yet.</p>';
@@ -833,117 +856,142 @@ function calc(){
   const fp=v('fut-prod'), fn=v('fut-nonprod'), fa=100-fp-fn;
   const curSet = has('cur-prod')||has('cur-nonprod');
   const futSet = has('fut-prod')||has('fut-nonprod');
+  const availPct = Math.max(0,fa);
   el('c-cur-avail').textContent = curSet ? Math.max(0,ca).toFixed(0)+'%' : '—';
-  el('c-fut-avail').textContent = futSet ? Math.max(0,fa).toFixed(0)+'%' : '—';
+  el('c-fut-avail').textContent = futSet ? availPct.toFixed(0)+'%' : '—';
   const wc=el('w-cap');
   if((curSet&&ca<0)||(futSet&&fa<0)){ wc.classList.remove('hidden');
     wc.textContent='Productive plus nonproductive comes to more than 100%. Check the figures — together they cannot exceed all available time.';
   } else wc.classList.add('hidden');
 
-  // freed capacity
-  const hpp=v('hours-per-person'), cpp=v('cost-per-person');
-  const equiv = hpp>0 ? v('freed-hours')/hpp : 0;
-  const equivSet = has('freed-hours')&&has('hours-per-person');
-  el('c-equiv').textContent = equivSet ? fmtN(equiv,1)+' people' : '—';
-  el('c-equiv-val').textContent = (equivSet&&has('cost-per-person')) ? fmtC(equiv*cpp)+' / month' : '—';
-  const hr=el('hint-rp'); if(hr) hr.textContent = equivSet ? 'Freed capacity gives you a ceiling of '+fmtN(equiv,1)+' equivalent people.' : 'Enter your freed hours in the previous step to see your ceiling.';
+  // ── HOUR CHAIN: % available -> hours -> minus buffer -> deployable ──
+  const headcount=v('headcount'), hpp=v('hours-per-person'), rate=v('hourly-rate'), minPct=v('min-avail');
+  const totalHours = headcount*hpp;
+  const availHours = totalHours*(availPct/100);
+  const bufferHours = totalHours*(minPct/100);
+  const deployHours = Math.max(0, availHours-bufferHours);
+  const deployValue = deployHours*rate;
+  const deployPeople = hpp>0 ? deployHours/hpp : 0;
+  const sizeSet = has('headcount')&&has('hours-per-person');
 
-  // bottleneck
-  const bnH=v('bn-hours'), cyc=v('bn-cycle'), ppu=v('pieces-per-unit')||1;
-  const pieces = cyc>0 ? (bnH*3600)/cyc : 0;
-  const maxUnits = ppu>0 ? pieces/ppu : 0;
-  if(el('c-bn-pieces')){
-    const bnSet = has('bn-hours')&&has('bn-cycle');
-    el('c-bn-pieces').textContent = bnSet ? fmtN(Math.floor(pieces)) : '—';
-    el('c-bn-units').textContent = bnSet ? fmtN(Math.floor(maxUnits))+' units' : '—';
+  const S4=(id,val)=>{ const e=el(id); if(e) e.textContent=val; };
+  S4('c4-avail-pct', futSet ? availPct.toFixed(0)+'%' : 'Not set — go back to step 3');
+  S4('c4-total-hours', sizeSet ? fmtN(Math.round(totalHours))+' hrs / month' : '—');
+  S4('c4-avail-hours', (sizeSet&&futSet) ? fmtN(Math.round(availHours))+' hrs / month' : '—');
+  S4('c4-buffer-hours', (sizeSet&&futSet) ? fmtN(Math.round(bufferHours))+' hrs / month' : '—');
+  S4('c4-deploy-hours', (sizeSet&&futSet) ? fmtN(Math.round(deployHours))+' hrs / month' : '—');
+  S4('c4-deploy-value', (sizeSet&&futSet&&has('hourly-rate')) ? fmtC(deployValue)+' / month' : '—');
+  S4('c4-deploy-people', (sizeSet&&futSet) ? fmtN(deployPeople,1)+' people' : '—');
+  S4('c5-deploy', (sizeSet&&futSet) ? fmtN(Math.round(deployHours))+' hrs ('+fmtN(deployPeople,1)+' people)' : '—');
+  S4('c6-deploy', (sizeSet&&futSet) ? fmtN(Math.round(deployHours))+' hrs' : '—');
+
+  const wb=el('w-buffer');
+  if(wb){
+    if(futSet&&sizeSet&&minPct>availPct){ wb.classList.remove('hidden');
+      wb.textContent='Your minimum buffer of '+minPct+'% is larger than the '+availPct.toFixed(0)+'% available, so there are no hours left to deploy. Lower the buffer or free more capacity first.';
+    } else wb.classList.add('hidden');
   }
 
-  // ── compute ALL paths from the same inputs ──
-  const R = { people:v('redeploy-people'), other:v('other-cost-removed') };
-  const G = { units:v('add-units'), rpu:v('rev-unit'), mpu:v('mat-unit'), orev:v('other-rev') };
-  const redeploySave = R.people*cpp + R.other;
-  const addRev = G.units*G.rpu + G.orev;
-  const addMat = G.units*G.mpu;
+  // ── compute ALL paths from the same pool of deployable hours ──
+  const rPeople=v('redeploy-people'), rOther=v('other-cost-removed');
+  const cycH=v('cycle-hours'), gUnits=v('add-units'), gRpu=v('rev-unit'), gMpu=v('mat-unit'), gOrev=v('other-rev');
+
+  const rHours = rPeople*hpp;
+  const redeploySave = rHours*rate + rOther;
+  const gHours = gUnits*cycH;
+  const cmUnit = gRpu-gMpu;
+  const addRev = gUnits*gRpu + gOrev;
+  const addMat = gUnits*gMpu;
+  const maxUnits = cycH>0 ? deployHours/cycH : 0;
+
+  const doR0 = path==='redeploy'||path==='both';
+  const doG0 = path==='grow'||path==='both';
+  const usedHours = (doR0?rHours:0) + (doG0?gHours:0);
+  const S6=(id,val)=>{ const e=el(id); if(e) e.textContent=val; };
+  S6('c6-used', sizeSet ? fmtN(Math.round(usedHours))+' hrs' : '—');
+  S6('c6-left', sizeSet ? fmtN(Math.round(deployHours-usedHours))+' hrs' : '—');
+  S6('c6-rp-hours', has('redeploy-people') ? fmtN(Math.round(rHours))+' hrs' : '—');
+  S6('c6-rp-save', (has('redeploy-people')&&has('hourly-rate')) ? fmtC(redeploySave)+' / month' : '—');
+  S6('c6-max-units', (has('cycle-hours')&&sizeSet) ? fmtN(Math.floor(maxUnits))+' units' : '—');
+  S6('c6-cm-unit', (has('rev-unit')&&has('mat-unit')) ? fmtC(cmUnit)+' / unit' : '—');
+  S6('c6-gr-hours', (has('add-units')&&has('cycle-hours')) ? fmtN(Math.round(gHours))+' hrs' : '—');
+  S6('c6-gr-cm', has('add-units') ? fmtC(gUnits*cmUnit+gOrev)+' / month' : '—');
+  const hrp=el('hint-rp'); if(hrp) hrp.textContent = hpp>0 ? 'Each person accounts for '+fmtN(hpp)+' hours a month.' : 'Each person accounts for one month of hours.';
 
   const SC = {
-    none:     {rev:revenue,        mat:material,        con:conversion,               ppl:0,        capUsed:0},
-    redeploy: {rev:revenue,        mat:material,        con:conversion-redeploySave,  ppl:R.people, capUsed:(equiv>0?R.people/equiv:0)},
-    grow:     {rev:revenue+addRev, mat:material+addMat, con:conversion,               ppl:0,        capUsed:(maxUnits>0?G.units/maxUnits:0)},
-    both:     {rev:revenue+addRev, mat:material+addMat, con:conversion-redeploySave,  ppl:R.people, capUsed:0}
+    none:     {rev:revenue,        mat:material,        con:conversion,              hrs:0,             ppl:0},
+    redeploy: {rev:revenue,        mat:material,        con:conversion-redeploySave, hrs:rHours,        ppl:rPeople},
+    grow:     {rev:revenue+addRev, mat:material+addMat, con:conversion,              hrs:gHours,        ppl:0},
+    both:     {rev:revenue+addRev, mat:material+addMat, con:conversion-redeploySave, hrs:rHours+gHours, ppl:rPeople}
   };
-  SC.both.capUsed = Math.min(1, SC.redeploy.capUsed + SC.grow.capUsed);
   Object.keys(SC).forEach(k=>{
-    SC[k].profit = SC[k].rev - SC[k].mat - SC[k].con;
-    SC[k].delta  = SC[k].profit - baseProfit;
-    SC[k].annual = SC[k].delta * 12;
+    const s=SC[k];
+    s.profit=s.rev-s.mat-s.con; s.delta=s.profit-baseProfit; s.annual=s.delta*12;
+    s.capUsed = deployHours>0 ? Math.min(1, s.hrs/deployHours) : 0;
   });
 
   const KEYS=['none','redeploy','grow','both'];
   const showAll = anyVS;
-  // best performer among the three real paths
-  let best=null, bestVal=-Infinity;
+  let best=null,bestVal=-Infinity;
   ['redeploy','grow','both'].forEach(k=>{ if(SC[k].annual>bestVal){bestVal=SC[k].annual;best=k;} });
 
   KEYS.forEach(k=>{
     const s=SC[k];
     const P=(id,val)=>{ const e=el(id); if(e) e.textContent=val; };
-    P('x-cap-'+k, showAll ? (s.capUsed>0 ? Math.round(Math.min(100,s.capUsed*100))+'%' : '0%') : '—');
-    P('x-ppl-'+k, showAll ? (s.ppl>0 ? fmtN(s.ppl,1) : '—') : '—');
+    P('x-cap-'+k, showAll ? Math.round(s.capUsed*100)+'%' : '—');
+    P('x-ppl-'+k, showAll ? (s.ppl>0 ? fmtN(s.ppl,0) : '—') : '—');
     P('x-rev-'+k, showAll ? fmtC(s.rev) : '—');
     P('x-mat-'+k, showAll ? fmtC(s.mat) : '—');
     P('x-con-'+k, showAll ? fmtC(s.con) : '—');
     P('x-pro-'+k, showAll ? fmtC(s.profit) : '—');
     P('x-ann-'+k, showAll ? (Math.round(s.annual)===0 ? '$0' : fmtC(s.annual)) : '—');
-    // highlight chosen column
-    const isChosen = (k===path);
-    const hd=el('h-'+k); if(hd) hd.classList.toggle('chosen', isChosen);
+    const isChosen=(k===path);
+    const hd=el('h-'+k); if(hd) hd.classList.toggle('chosen',isChosen);
     ['cap','ppl','rev','mat','con','pro','ann'].forEach(r=>{
-      const cell=el('x-'+r+'-'+k); if(cell) cell.classList.toggle('chosen', isChosen);
+      const cell=el('x-'+r+'-'+k); if(cell) cell.classList.toggle('chosen',isChosen);
     });
-    // mark the strongest option
     const ann=el('x-ann-'+k);
     if(ann) ann.classList.toggle('best', showAll && k===best && k!==path && SC[k].annual>0);
   });
 
-  // chosen-path narrative
-  let nRev, nMat, nCon, fx='', insT='What this means', insB='', label='Annual impact', sub='';
+  let nRev,nMat,nCon,fx='',insT='What this means',insB='',label='Annual impact',sub='';
   const cur = path ? SC[path] : SC.none;
   nRev=cur.rev; nMat=cur.mat; nCon=cur.con;
   const nProfit=cur.profit, delta=cur.delta;
-  const doR = path==='redeploy'||path==='both';
-  const doG = path==='grow'||path==='both';
 
   if(path===null){
     sub='Choose a path in step 5 to see your result.';
   } else if(path==='redeploy'){
-    label='Annual cost removed from this value stream';
-    sub = fmtN(R.people,1)+' equivalent people moved out at '+fmtC(cpp)+' each per month'+(R.other>0?', plus other cost removed':'')+'.';
-    fx = 'Conversion cost removed = People moved out × Cost per person'+(R.other>0?' + Other cost':'')+'<br>'
-       + '= '+fmtN(R.people,1)+' × '+fmtC(cpp)+(R.other>0?' + '+fmtC(R.other):'')+' = '+fmtC(redeploySave)+' / month<br>'
+    label='Annual labour cost removed from this value stream';
+    sub = fmtN(rPeople,0)+' people moved out, using '+fmtN(Math.round(rHours))+' of your '+fmtN(Math.round(deployHours))+' deployable hours.';
+    fx = 'Hours moved out = People × Hours per person<br>'
+       + '= '+fmtN(rPeople,0)+' × '+fmtN(hpp)+' = '+fmtN(Math.round(rHours))+' hrs / month<br>'
+       + 'Cost removed = Hours × Hourly rate'+(rOther>0?' + Other cost':'')+'<br>'
+       + '= '+fmtN(Math.round(rHours))+' × '+fmtC(rate)+(rOther>0?' + '+fmtC(rOther):'')+' = '+fmtC(redeploySave)+' / month<br>'
        + 'Revenue and material costs are unchanged.';
-    insT='Freed hours are a ceiling, not a saving';
-    insB='The capacity released tells you how much could move. What matters financially is how much genuinely leaves this value stream — and because roles move as whole people, that is usually less. The cost does not disappear from the business either; it moves to wherever the capacity is now doing useful work.';
+    insT='People move in whole increments';
+    insB='A role moves or it does not, so redeployment happens one full person at a time — each taking a whole month of hours with them. That is why deployable hours rarely divide into a neat number of people, and why some capacity is usually left unspent. The cost has not left the business either; it has moved to wherever that person is now doing useful work.';
   } else if(path==='grow'){
     label='Annual profit impact';
-    sub = fmtN(G.units)+' additional units at '+fmtC(G.rpu-G.mpu)+' contribution each'+(G.orev>0?', plus other revenue':'')+'.';
-    fx = 'Added revenue = Units × Revenue per unit'+(G.orev>0?' + Other revenue':'')+'<br>'
-       + '= '+fmtN(G.units)+' × '+fmtC(G.rpu)+(G.orev>0?' + '+fmtC(G.orev):'')+' = '+fmtC(addRev)+' / month<br>'
-       + 'Added material = '+fmtN(G.units)+' × '+fmtC(G.mpu)+' = '+fmtC(addMat)+' / month<br>'
-       + 'No conversion cost is added — the people and machines are already paid for.';
+    sub = fmtN(gUnits)+' additional units at '+fmtC(cmUnit)+' contribution each, using '+fmtN(Math.round(gHours))+' of your '+fmtN(Math.round(deployHours))+' deployable hours.';
+    fx = 'Hours needed = Units × Hours per unit<br>'
+       + '= '+fmtN(gUnits)+' × '+fmtN(cycH,2)+' = '+fmtN(Math.round(gHours))+' hrs / month<br>'
+       + 'Contribution margin = Selling price − Material cost = '+fmtC(cmUnit)+' / unit<br>'
+       + 'Added contribution = '+fmtN(gUnits)+' × '+fmtC(cmUnit)+(gOrev>0?' + '+fmtC(gOrev):'')+' = '+fmtC(gUnits*cmUnit+gOrev)+' / month<br>'
+       + 'No labour cost is added — those hours are already paid for.';
     insT='Only material cost rises';
-    insB='Because the capacity is already being paid for, extra volume through this value stream carries only material and other truly variable costs. That is why growth typically returns considerably more than redeployment from the same improvement. Your limit is not money but the bottleneck.';
+    insB='The hours are already on the payroll, so extra volume carries only its material cost. That is why the whole gain is contribution margin, and why growth typically returns considerably more than redeployment from the same freed capacity. Your ceiling is the deployable hours, not the money.';
   } else {
     label='Annual profit impact';
-    sub = fmtN(G.units)+' additional units and '+fmtN(R.people,1)+' equivalent people moved out.';
-    fx = 'Added revenue = '+fmtC(addRev)+' / month<br>'
-       + 'Added material = '+fmtC(addMat)+' / month<br>'
-       + 'Conversion cost removed = '+fmtC(redeploySave)+' / month<br>'
+    sub = fmtN(gUnits)+' additional units and '+fmtN(rPeople,0)+' people moved out, using '+fmtN(Math.round(usedHours))+' of '+fmtN(Math.round(deployHours))+' deployable hours.';
+    fx = 'Growth uses '+fmtN(Math.round(gHours))+' hrs, adding '+fmtC(gUnits*cmUnit+gOrev)+' contribution / month<br>'
+       + 'Redeployment uses '+fmtN(Math.round(rHours))+' hrs, removing '+fmtC(redeploySave)+' cost / month<br>'
+       + 'Hours unspent = '+fmtN(Math.round(deployHours-usedHours))+'<br>'
        + 'Net monthly change = '+fmtC(delta);
-    insT='Growth and redeployment together';
-    insB='Most companies land here — take the volume the market will bear, and move the capacity you cannot fill to where it is needed. The growth portion adds only material cost; the redeployment portion removes conversion cost from this value stream.';
+    insT='Both paths draw on the same hours';
+    insB='Every hour can be spent once. Hours given to growth are not available to move out, and the other way round — which is why the two have to be planned together rather than added up separately. Any hours left unspent are capacity you are still paying for and not yet using.';
   }
 
-  // nudge if another path beats the chosen one
   const lg=el('cmp-legend');
   if(lg){
     let t='Your chosen path is highlighted. The other columns use the same inputs, so you can see what each decision would be worth before committing to it.';
@@ -954,20 +1002,54 @@ function calc(){
     lg.textContent=t;
   }
 
-  // warnings
+  // ── render capacity bars ──
+  if(curSet){
+    setSeg('cc-p',cp,cp+'%'); setSeg('cc-n',cn,cn+'%'); setSeg('cc-a',Math.max(0,ca),Math.max(0,ca).toFixed(0)+'%');
+    el('cap-cur-lbl').textContent=Math.max(0,ca).toFixed(0)+'% available';
+  } else {
+    setSeg('cc-p',0,''); setSeg('cc-n',0,''); setSeg('cc-a',0,'');
+    el('cap-cur-lbl').textContent='—';
+  }
+  if(futSet){
+    setSeg('cf-p',fp,fp+'%'); setSeg('cf-n',fn,fn+'%'); setSeg('cf-a',availPct,availPct.toFixed(0)+'%');
+    el('cap-fut-lbl').textContent=availPct.toFixed(0)+'% available'
+      + (sizeSet ? ' · '+fmtN(Math.round(deployHours))+' hrs deployable' : '');
+  } else {
+    setSeg('cf-p',0,''); setSeg('cf-n',0,''); setSeg('cf-a',0,'');
+    el('cap-fut-lbl').textContent='—';
+  }
+
+  // ── render result hero, formula and insight ──
+  if(el('r-label')){
+    el('r-label').textContent=label;
+    el('r-value').textContent=(path&&showAll)?fmtC(delta*12):'—';
+    el('r-sub').textContent=sub||'Complete the steps to see your result.';
+    el('fx').innerHTML=fx||'—';
+    el('ins-t').textContent=insT;
+    el('ins-b').textContent=insB||'Work through the guided steps to see your result explained.';
+  }
+
+  // warnings — hours-based
   const wr=el('w-rp');
   if(wr){
-    if(doR && v('redeploy-people')>equiv+0.001 && equivSet){
+    if(doR0 && rHours>deployHours+0.5 && sizeSet){
       wr.classList.remove('hidden');
-      wr.textContent='You are moving out '+fmtN(v('redeploy-people'),1)+' equivalent people but only '+fmtN(equiv,1)+' were freed. Taking out more than the improvement released will pull capacity from productive work.';
+      wr.textContent='Moving '+fmtN(rPeople,0)+' people out needs '+fmtN(Math.round(rHours))+' hours, but only '+fmtN(Math.round(deployHours))+' are deployable. That would cut into work still being done, or into the buffer you chose to keep.';
     } else wr.classList.add('hidden');
   }
   const wg=el('w-gr');
   if(wg){
-    if(doG && v('add-units')>maxUnits+0.5 && has('bn-hours')&&has('bn-cycle')){
+    if(doG0 && gHours>deployHours+0.5 && sizeSet && has('cycle-hours')){
       wg.classList.remove('hidden');
-      wg.textContent='Planned volume of '+fmtN(v('add-units'))+' units exceeds your bottleneck capacity of '+fmtN(Math.floor(maxUnits))+'. The bottleneck needs improving before this volume is achievable.';
+      wg.textContent=fmtN(gUnits)+' units needs '+fmtN(Math.round(gHours))+' hours, but only '+fmtN(Math.round(deployHours))+' are deployable. The most these hours allow is '+fmtN(Math.floor(maxUnits))+' units.';
     } else wg.classList.add('hidden');
+  }
+  const wo=el('w-over');
+  if(wo){
+    if(path==='both' && usedHours>deployHours+0.5 && sizeSet){
+      wo.classList.remove('hidden');
+      wo.textContent='Together these commit '+fmtN(Math.round(usedHours))+' hours against '+fmtN(Math.round(deployHours))+' deployable. Every hour can only be spent once — reduce the units or move fewer people out.';
+    } else wo.classList.add('hidden');
   }
 }
 
