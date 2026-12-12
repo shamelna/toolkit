@@ -58,3 +58,18 @@ temp/
 # Claude AI workspace (deployment issues)
 .claude/
 7-QC-Tools/.claude/
+.secrets/
+.secret.local
+*.secret.local
+nul
+nul.*
+con
+con.*
+aux
+aux.*
+prn
+prn.*
+com[0-9]
+com[0-9].*
+lpt[0-9]
+lpt[0-9].*
