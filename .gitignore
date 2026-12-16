@@ -74,3 +74,4 @@ com[0-9].*
 lpt[0-9]
 lpt[0-9].*
 /nul
+/kaizen-sensei-claude.zip
