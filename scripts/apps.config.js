@@ -128,8 +128,6 @@ module.exports = [
     type: 'file',
     files: [
       { src: 'VSM Studio/index.html', dest: 'index.html' },
-      { src: 'VSM Studio/app.html', dest: 'app.html' },
-      { src: 'VSM Studio/support.js', dest: 'support.js' },
     ],
   },
   {
